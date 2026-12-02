@@ -32,6 +32,7 @@ input,select,textarea{border:1px solid #c9d4ce;border-radius:8px;padding:8px;bac
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:20}
 .modal{background:#fff;border-radius:14px;width:min(760px,100%);padding:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}label i{color:var(--red);font-style:normal}
+.sech{grid-column:1/-1;font-weight:700;color:#244c3e;background:#eaf6ef;border-radius:12px;padding:8px 12px;margin-top:6px}.sech:first-child{margin-top:0}.btn.dk{background:#142e38}
 .steps{display:flex;gap:6px;margin-bottom:12px}.steps span{flex:1;text-align:center;padding:6px;border-radius:8px;background:#eef3f0;font-size:13px;color:var(--mut)}.steps span.on{background:var(--g);color:#fff}.steps span.done{background:var(--g2);color:var(--g)}
 .bar{height:10px;background:#e9efec;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
 .tile{display:inline-block;background:var(--g2);color:var(--g);border-radius:10px;padding:10px 16px;margin:4px;font-weight:600}
@@ -94,12 +95,14 @@ const palletNos=()=>S.pallets.map(p=>p.palletNo);
 const E={
 customers:{title:'العملاء',item:'عميل',cols:['name','country','contact','phone'],fields:[{k:'name',l:'اسم العميل',t:'text',req:1},{k:'country',l:'الدولة',t:'text',req:1},{k:'contact',l:'مسؤول التواصل',t:'text'},{k:'phone',l:'الهاتف',t:'text'}],L:{name:'العميل',country:'الدولة',contact:'التواصل',phone:'الهاتف'}},
 offers:{title:'عروض الأسعار',item:'عرض سعر',cols:['date','customer','crop','kg','price','total','valid','status'],fields:[{k:'date',l:'التاريخ',t:'date',req:1},{k:'customer',l:'العميل',t:'text',dl:()=>S.customers.map(c=>c.name),req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'kg',l:'الكمية (كجم)',t:'number',req:1},{k:'price',l:'السعر (جنيه/كجم)',t:'number',req:1},{k:'total',l:'الإجمالي (جنيه)',t:'calc',f:r=>num(r.kg)*num(r.price)},{k:'valid',l:'صالح حتى',t:'date'},{k:'status',l:'الحالة',t:'select',o:()=>['مسودة','مرسل','مقبول','مرفوض'],req:1}],L:{date:'التاريخ',customer:'العميل',crop:'المحصول',kg:'الكمية كجم',price:'السعر',total:'الإجمالي',valid:'صالح حتى',status:'الحالة'}},
-receipts:{title:'استلام الخام',item:'استلام',cols:['date','yard','trailer','crop','variety','gross','tare','crates','net'],fields:[
- {k:'date',l:'تاريخ الاستلام',t:'date',req:1,step:'بيانات الشحنة'},{k:'yard',l:'الحوشة',t:'text',req:1},{k:'trailer',l:'رقم المقطورة',t:'text'},
- {k:'recvTime',l:'وقت الاستلام',t:'time'},{k:'harvTime',l:'وقت الحصاد',t:'time'},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},{k:'engineer',l:'مهندس الحصاد',t:'text'},
- {k:'gross',l:'الوزن الإجمالي (كجم)',t:'number',req:1,step:'الأوزان'},{k:'tare',l:'وزن المقطورة الفارغة (كجم)',t:'number',req:1},{k:'crates',l:'عدد برانيك الخام',t:'number'},
- {k:'gsw',l:'وزن فرزة الأرض (كجم)',t:'number'},
- {k:'crateW',l:'وزن البرانيك (كجم)',t:'calc',f:r=>num(r.crates)*S.settings.crateTare},
+receipts:{title:'استلام الخام',item:'استلام',dlg:'استلام الخام — بيان الميزان',cols:['date','yard','trailer','crop','variety','gross','tare','crates','net'],fields:[
+ {k:'date',l:'تاريخ الاستلام',t:'date',req:1,step:'التاريخ والوقت'},{k:'recvTime',l:'وقت استلام الخام',t:'time'},{k:'harvTime',l:'وقت الحصاد',t:'time'},
+ {k:'yard',l:'رقم الحوشة',t:'text',req:1,step:'بيانات التسجيل'},{k:'trailer',l:'رقم المقطورة',t:'text'},{k:'engineer',l:'مهندس الجمع',t:'text'},
+ {k:'gross',l:'قراءة الميزان الكاملة (كجم)',t:'number',req:1},{k:'tare',l:'وزن المقطورة الفارغة (كجم)',t:'number',req:1},
+ {k:'gsw',l:'وزن فرزة الأرض شامل وانيكها (كجم)',t:'number'},{k:'crates',l:'عدد وانيك الخام فقط',t:'number'},
+ {k:'notes',l:'ملاحظات (اختياري)',t:'textarea'},
+ {k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1,step:'النتائج والبيانات التلقائية'},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},
+ {k:'crateW',l:'وزن وانيك الخام الفارغة (كجم)',t:'calc',f:r=>num(r.crates)*S.settings.crateTare},
  {k:'net',l:'صافي الخام (كجم)',t:'calc',f:r=>Math.max(0,num(r.gross)-num(r.tare)-num(r.crates)*S.settings.crateTare-num(r.gsw))}],
  L:{date:'التاريخ',yard:'الحوشة',trailer:'المقطورة',crop:'المحصول',variety:'الصنف',gross:'الإجمالي',tare:'فارغة',crates:'البرانيك',net:'صافي الخام'}},
 sorts:{title:'فرزة المحطة',item:'فرزة',cols:['date','crop','variety','sortType','crates','gross','net'],fields:[
@@ -209,11 +212,11 @@ function cell(c,v){if(v==null||v==='')return'—';if(typeof v==='number')return 
 function openForm(key,id,done){const e=E[key];let rec=id?S[key].find(r=>r.id===id):null;let st={...(rec||{})};
  e.fields.forEach(f=>{if(st[f.k]==null){st[f.k]=f.def!=null?f.def:(f.t==='date'?today():'')}});
  if(e.tab&&!id&&window._tab&&window._tab[key])st[e.tab.k]=window._tab[key];
- const steps=[...new Set(e.fields.filter(f=>f.step).map(f=>f.step))];let cur=0;
+ const secs=[...new Set(e.fields.filter(f=>f.step).map(f=>f.step))];const steps=[];let cur=0;
  const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);
  const fieldsOf=i=>steps.length?e.fields.filter(f=>{let s=null;for(const g of e.fields){if(g.step)s=g.step;if(g===f)break}return s===steps[i]}):e.fields;
  function paint(){st=calcAll(e,st);const fs=fieldsOf(cur);
-  ov.innerHTML=`<div class="modal"><h3 style="margin-top:0">${id?'تعديل':'إضافة'} ${e.item}</h3>
+  ov.innerHTML=`<div class="modal"><h3 style="margin-top:0">${e.dlg||((id?'تعديل':'إضافة')+' '+e.item)}</h3>
   ${steps.length?`<div class="steps">${steps.map((s,i)=>`<span class="${i==cur?'on':i<cur?'done':''}">${i+1}. ${s}</span>`).join('')}</div>`:''}
   <div class="grid">${fs.map(f=>{const v=st[f.k];let inp;
    if(f.t==='calc')inp=`<input readonly data-k="${f.k}" value="${f.text?esc(v):fmt(v)}">`;
@@ -224,9 +227,10 @@ function openForm(key,id,done){const e=E[key];let rec=id?S[key].find(r=>r.id===i
    return`<div><label>${f.l}${f.req?' <i>*</i>':''}</label>${inp}</div>`}).join('')}</div>
   <div id="err"></div>
   ${key==='pallets'&&cur===0&&!id?`<label style="margin-top:10px"><input type="checkbox" id="multi" style="width:auto"> تسجيل مجموعة باليتات لنفس الأوردر</label><div id="mn" style="display:none;margin-top:6px"><label>عدد الباليتات</label><input id="mcount" type="number" min="2" value="2"></div>`:''}
-  <div class="tools" style="margin-top:14px"><button class="btn s" id="cx">إلغاء</button><span style="flex:1"></span>
+  <div class="tools" style="margin-top:14px"><button class="btn dk" id="sv">حفظ وإغلاق</button>${id?'':'<button class="btn s" id="sv2">حفظ وتسجيل جديد</button>'}<button class="btn s" id="cx">${id?'إلغاء التعديل':'إلغاء'}</button><span style="flex:1"></span>
   ${cur>0?'<button class="btn s" id="pv">السابق</button>':''}
-  ${steps.length&&cur<steps.length-1?'<button class="btn s sm" id="nx">التالي</button>':(id?'':'<button class="btn s" id="sv2">حفظ وإضافة آخر</button> ')+'<button class="btn s sm" id="sv">حفظ</button>'}</div></div>`;
+  </div></div>`;
+  if(secs.length){const items=ov.querySelectorAll('.grid>div');let idx=0,last=null;e.fields.forEach((f,i)=>{if(f.step)last=f.step;const sec=f.step;if(sec&&items[i]){const h=document.createElement('div');h.className='sech';h.textContent=sec;items[i].before(h)}if(f.t==='textarea'&&items[i])items[i].style.gridColumn='1/-1'})}
   ov.querySelectorAll('[data-k]').forEach(el=>{el.oninput=el.onchange=()=>{if(el.readOnly)return;st[el.dataset.k]=el.value;const prevF=document.activeElement;st=calcAll(e,st);
     ov.querySelectorAll('input[readonly]').forEach(r=>{const f=e.byk[r.dataset.k];r.value=f.text?st[f.k]:fmt(st[f.k])});
     if(el.tagName==='SELECT'&&(el.dataset.k==='orderNo'))paint()}});
