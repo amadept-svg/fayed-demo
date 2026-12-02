@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فايد - نسخة محسنة</title>
+<style>
+:root{--g:#1f6f4a;--g2:#e6f2ec;--ink:#1c2b24;--mut:#66756d;--line:#dde5e0;--bg:#f5f7f6;--red:#b3261e;--amb:#a15c00;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input,select,textarea{font:inherit}
+header{background:var(--g);color:#fff;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header b{font-size:18px}header nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;opacity:.85}header a.on{background:rgba(255,255,255,.2);opacity:1;font-weight:600}
+.chip{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;font-size:13px}
+.wrap{display:flex;align-items:flex-start;gap:16px;padding:16px;max-width:1400px;margin:auto}
+aside{width:230px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;position:sticky;top:64px}
+aside h4{margin:10px 8px 4px;font-size:12px;color:var(--mut)}aside a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+aside a.on{background:var(--g2);color:var(--g);font-weight:600}
+main{flex:1;min-width:0}
+h2{margin:0 0 12px}h3{margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.kpi small{color:var(--mut)}.kpi div{font-size:22px;font-weight:700;margin-top:4px;direction:ltr;text-align:right}
+.kpi u{font-size:12px;color:var(--mut);text-decoration:none;font-weight:400}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.flow a{flex:1;min-width:130px;background:var(--g2);color:var(--g);border-radius:10px;padding:10px;text-decoration:none;font-weight:600;text-align:center}
+.flow a span{display:block;font-size:12px;opacity:.7}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}.btn.s{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.d{background:#fff;color:var(--red);border:1px solid var(--red);padding:4px 10px}.btn.sm{padding:4px 10px;font-size:13px}
+input,select,textarea{border:1px solid #c9d4ce;border-radius:8px;padding:8px;background:#fff;width:100%}input[readonly]{background:#eef3f0;color:#2c4a3b}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:#eef3f0;font-size:13px;position:sticky;top:0}
+.num{direction:ltr;text-align:right}
+.badge{padding:2px 8px;border-radius:99px;font-size:12px;background:#eee}.b-ok{background:#d8f0e2;color:#14663b}.b-w{background:#fdebc8;color:var(--amb)}.b-no{background:#f9d9d6;color:var(--red)}
+.alert{border-radius:10px;padding:10px 12px;margin:8px 0;background:#fdebc8;color:#6b3f00}.alert.e{background:#f9d9d6;color:var(--red)}.alert.i{background:var(--g2);color:#14502f}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:20}
+.modal{background:#fff;border-radius:14px;width:min(760px,100%);padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}label i{color:var(--red);font-style:normal}
+.steps{display:flex;gap:6px;margin-bottom:12px}.steps span{flex:1;text-align:center;padding:6px;border-radius:8px;background:#eef3f0;font-size:13px;color:var(--mut)}.steps span.on{background:var(--g);color:#fff}.steps span.done{background:var(--g2);color:var(--g)}
+.bar{height:10px;background:#e9efec;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.tile{display:inline-block;background:var(--g2);color:var(--g);border-radius:10px;padding:10px 16px;margin:4px;font-weight:600}
+.wsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.wsg a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}.wsg a b{display:block;color:var(--g);margin-bottom:4px}.wsg a small{color:var(--mut)}
+.empty{color:var(--mut);padding:20px;text-align:center}
+@media(max-width:800px){.wrap{flex-direction:column;padding:10px}aside{width:100%;position:static;display:flex;flex-wrap:wrap}aside h4{width:100%}aside a{flex:none}}
+@media print{header,aside,.tools,.btn{display:none!important}}
+</style></head><body>
+<div id="app"></div>
+<script>
+const TZ='Africa/Cairo';
+const $=(s,e=document)=>e.querySelector(s);
+const nf=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+const fmt=v=>(v===''||v==null||isNaN(v))?'—':nf.format(v);
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date());
+const nowT=()=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+const fdate=d=>d?d.split('-').reverse().join('/'):'—';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const num=v=>parseFloat(v)||0;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const CROPS=['عنب','خوخ','نكتارين','بلوبيري'];
+const DEF={settings:{season:'2026-2027',start:'2026-10-01',end:'2027-09-30',crateTare:1.5,cartonTare:0,coldTemp:0},
+ customers:[],offers:[],receipts:[],sorts:[],insp:[],rates:[],workers:[],materials:[],moves:[],weekly:[],sorts_:0,pallets:[],qc:[],orders:[],shipments:[],plans:[],tworders:[],actuals:[],varieties:{عنب:['سكري','كريمسون'],خوخ:['خوخ مبكر'],نكتارين:['نكتارين أبيض'],بلوبيري:['بلوبيري']}};
+let S=JSON.parse(localStorage.getItem('fayed.v1')||'null')||JSON.parse(JSON.stringify(DEF));for(const k in DEF)if(S[k]==null)S[k]=JSON.parse(JSON.stringify(DEF[k]));
+const save=()=>localStorage.setItem('fayed.v1',JSON.stringify(S));
+const vopts=()=>[...new Set(Object.values(S.varieties).flat())];
+const palletNos=()=>S.pallets.map(p=>p.palletNo);
+
+/* ---------- entity configs ---------- */
+const E={
+customers:{title:'العملاء',item:'عميل',cols:['name','country','contact','phone'],fields:[{k:'name',l:'اسم العميل',t:'text',req:1},{k:'country',l:'الدولة',t:'text',req:1},{k:'contact',l:'مسؤول التواصل',t:'text'},{k:'phone',l:'الهاتف',t:'text'}],L:{name:'العميل',country:'الدولة',contact:'التواصل',phone:'الهاتف'}},
+offers:{title:'عروض الأسعار',item:'عرض سعر',cols:['date','customer','crop','kg','price','total','valid','status'],fields:[{k:'date',l:'التاريخ',t:'date',req:1},{k:'customer',l:'العميل',t:'text',dl:()=>S.customers.map(c=>c.name),req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'kg',l:'الكمية (كجم)',t:'number',req:1},{k:'price',l:'السعر (جنيه/كجم)',t:'number',req:1},{k:'total',l:'الإجمالي (جنيه)',t:'calc',f:r=>num(r.kg)*num(r.price)},{k:'valid',l:'صالح حتى',t:'date'},{k:'status',l:'الحالة',t:'select',o:()=>['مسودة','مرسل','مقبول','مرفوض'],req:1}],L:{date:'التاريخ',customer:'العميل',crop:'المحصول',kg:'الكمية كجم',price:'السعر',total:'الإجمالي',valid:'صالح حتى',status:'الحالة'}},
+receipts:{title:'استلام الخام',item:'استلام',cols:['date','yard','trailer','crop','variety','gross','tare','crates','net'],fields:[
+ {k:'date',l:'تاريخ الاستلام',t:'date',req:1,step:'بيانات الشحنة'},{k:'yard',l:'الحوشة',t:'text',req:1},{k:'trailer',l:'رقم المقطورة',t:'text'},
+ {k:'recvTime',l:'وقت الاستلام',t:'time'},{k:'harvTime',l:'وقت الحصاد',t:'time'},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},{k:'engineer',l:'مهندس الحصاد',t:'text'},
+ {k:'gross',l:'الوزن الإجمالي (كجم)',t:'number',req:1,step:'الأوزان'},{k:'tare',l:'وزن المقطورة الفارغة (كجم)',t:'number',req:1},{k:'crates',l:'عدد برانيك الخام',t:'number'},
+ {k:'gsw',l:'وزن فرزة الأرض (كجم)',t:'number'},
+ {k:'crateW',l:'وزن البرانيك (كجم)',t:'calc',f:r=>num(r.crates)*S.settings.crateTare},
+ {k:'net',l:'صافي الخام (كجم)',t:'calc',f:r=>Math.max(0,num(r.gross)-num(r.tare)-num(r.crates)*S.settings.crateTare-num(r.gsw))}],
+ L:{date:'التاريخ',yard:'الحوشة',trailer:'المقطورة',crop:'المحصول',variety:'الصنف',gross:'الإجمالي',tare:'فارغة',crates:'البرانيك',net:'صافي الخام'}},
+sorts:{title:'فرزة المحطة',item:'فرزة',cols:['date','crop','variety','sortType','crates','gross','net'],fields:[
+ {k:'date',l:'التاريخ',t:'date',req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},
+ {k:'sortType',l:'نوع الفرزة',t:'select',o:()=>['تصدير','سوق محلي','تصنيع','هالك'],req:1},{k:'crates',l:'عدد برانيك الفرزة',t:'number',req:1},
+ {k:'gross',l:'إجمالي وزن الفرزة شامل البرانيك (كجم)',t:'number',req:1},
+ {k:'crateW',l:'وزن البرانيك الفارغة (كجم)',t:'calc',f:r=>num(r.crates)*S.settings.crateTare},
+ {k:'net',l:'صافي وزن الفرزة (كجم)',t:'calc',f:r=>Math.max(0,num(r.gross)-num(r.crates)*S.settings.crateTare)}],
+ L:{date:'التاريخ',crop:'المحصول',variety:'الصنف',sortType:'النوع',crates:'البرانيك',gross:'الإجمالي',net:'الصافي'}},
+pallets:{title:'التعبئة والباليتات',item:'باليت',cols:['date','palletNo','orderNo','customer','crop','v1','cartons','net','evap','grade','status'],wide:1,fields:[
+ {k:'date',l:'التاريخ',t:'date',req:1,step:'الأوردر والباليت'},{k:'orderNo',l:'أوردر العميل',t:'select',o:()=>S.orders.map(o=>o.no),req:1},
+ {k:'customer',l:'العميل',t:'calc',f:r=>(S.orders.find(o=>o.no==r.orderNo)||{}).customer||'',text:1},
+ {k:'palletNo',l:'رقم الباليت',t:'text',req:1},{k:'palletType',l:'نوع الباليت',t:'select',o:()=>['أوروبي','محلي']},
+ {k:'spec',l:'مقاس/مواصفات الكرتون',t:'text',req:1,step:'الصنف والتعبئة'},{k:'method',l:'طريقة التعبئة',t:'select',o:()=>['كرتون مفتوح','كرتون مغلق','كلامشيل','بلاستيك'],req:1},
+ {k:'crop',l:'المحصول',t:'calc',text:1,f:r=>(S.orders.find(o=>o.no==r.orderNo)||{}).crop||''},
+ {k:'v1',l:'الصنف الأول',t:'select',o:vopts,req:1},{k:'v2',l:'الصنف الثاني (اختياري)',t:'select',o:()=>['',...vopts()]},
+ {k:'mix1',l:'نسبة الصنف الأول %',t:'number',def:100},
+ {k:'mix',l:'الصنف/الخليط',t:'calc',text:1,f:r=>r.v2?r.v1+' + '+r.v2:(r.v1||'')},
+ {k:'cartons',l:'عدد الكراتين',t:'number',req:1,step:'الأوزان والبخر'},{k:'cnet',l:'صافي وزن الكرتونة (كجم)',t:'number',req:1},
+ {k:'net',l:'صافي وزن الباليت (كجم)',t:'calc',f:r=>num(r.cartons)*num(r.cnet)},
+ {k:'w1',l:'وزن الصنف الأول (كجم)',t:'calc',f:r=>num(r.cartons)*num(r.cnet)*(r.v2?num(r.mix1||100)/100:1)},
+ {k:'w2',l:'وزن الصنف الثاني (كجم)',t:'calc',f:r=>r.v2?num(r.cartons)*num(r.cnet)*(1-num(r.mix1||100)/100):0},
+ {k:'evapC',l:'بخر الكرتونة (جم)',t:'number',req:1},
+ {k:'evap',l:'إجمالي البخر (كجم)',t:'calc',f:r=>num(r.cartons)*num(r.evapC)/1000},
+ {k:'grade',l:'الدرجة',t:'select',o:()=>['ممتاز','أولى','ثانية'],req:1,step:'التشغيل والاعتماد'},{k:'line',l:'رقم السير',t:'text',req:1},{k:'sup',l:'المهندس المشرف',t:'text',req:1},{k:'done',l:'وقت إكمال الباليت',t:'time'}],
+ extra:r=>({status:r.status||'استلام المنتج'}),
+ L:{date:'التاريخ',palletNo:'الباليت',orderNo:'الأوردر',customer:'العميل',crop:'المحصول',v1:'الصنف',cartons:'الكراتين',net:'الصافي كجم',evap:'البخر كجم',grade:'الدرجة',status:'حالة الباليت'}},
+qc:{title:'الفحص والجودة',item:'فحص',cols:['date','palletNo','temp','brix','firm','defects','decision','inspector'],fields:[
+ {k:'date',l:'التاريخ',t:'date',req:1},{k:'palletNo',l:'رقم الباليت',t:'select',o:palletNos,req:1},{k:'temp',l:'حرارة الثمرة °م',t:'number'},{k:'brix',l:'السكر Brix',t:'number'},
+ {k:'firm',l:'الصلابة',t:'number'},{k:'defects',l:'نسبة العيوب %',t:'number',req:1},
+ {k:'decision',l:'القرار',t:'select',o:()=>['معتمد','معلق','مرفوض'],req:1},{k:'inspector',l:'الفاحص',t:'text',req:1},{k:'note',l:'ملاحظات',t:'textarea'}],
+ L:{date:'التاريخ',palletNo:'الباليت',temp:'الحرارة',brix:'Brix',firm:'الصلابة',defects:'العيوب %',decision:'القرار',inspector:'الفاحص'}},
+orders:{title:'أوامر شغل المحطة',item:'أمر شغل',cols:['no','date','customer','crop','harvestKg','cartonsReq','cartonKg','shipDate','balance'],fields:[
+ {k:'no',l:'رقم الأوردر',t:'text',req:1},{k:'date',l:'تاريخ الأمر',t:'date',req:1},{k:'customer',l:'العميل',t:'text',req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},
+ {k:'harvestKg',l:'الحصاد المخطط (كجم)',t:'number',req:1},{k:'cartonsReq',l:'عدد الكراتين المطلوب',t:'number',req:1},{k:'cartonKg',l:'وزن الكرتونة (كجم)',t:'number',req:1},{k:'shipDate',l:'تاريخ الشحن',t:'date'},
+ {k:'demand',l:'احتياج التعبئة (كجم)',t:'calc',f:r=>num(r.cartonsReq)*num(r.cartonKg)},
+ {k:'balance',l:'الميزان (حصاد - احتياج)',t:'calc',f:r=>num(r.harvestKg)-num(r.cartonsReq)*num(r.cartonKg)}],
+ L:{no:'الأوردر',date:'التاريخ',customer:'العميل',crop:'المحصول',harvestKg:'الحصاد المخطط',cartonsReq:'الكراتين',cartonKg:'كجم/كرتونة',shipDate:'الشحن',balance:'الميزان'}},
+plans:{title:'خطط الإنتاج',item:'بند خطة',cols:['week','crop','field','activity','labor','status'],fields:[
+ {k:'week',l:'أسبوع يبدأ في',t:'date',req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'field',l:'القطعة / الحوشة',t:'text',req:1},
+ {k:'activity',l:'النشاط',t:'select',o:()=>['ري','تسميد','رش وقاية','تقليم','خف','حصاد','أخرى'],req:1},{k:'labor',l:'العمالة المخططة',t:'number'},{k:'note',l:'ملاحظات',t:'textarea'}],
+ extra:r=>({status:r.status||'مسودة'}),L:{week:'الأسبوع',crop:'المحصول',field:'القطعة',activity:'النشاط',labor:'العمالة',status:'الحالة'}},
+tworders:{title:'أوامر الشغل',item:'أمر شغل',cols:['no','date','crop','field','activity','labor','status'],fields:[
+ {k:'no',l:'رقم الأمر',t:'text',req:1},{k:'date',l:'تاريخ التنفيذ',t:'date',req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'field',l:'القطعة',t:'text',req:1},
+ {k:'activity',l:'النشاط',t:'select',o:()=>['ري','تسميد','رش وقاية','تقليم','خف','حصاد','أخرى'],req:1},{k:'labor',l:'العمالة',t:'number'},{k:'sup',l:'المسؤول',t:'text'}],
+ extra:r=>({status:r.status||'معتمد'}),L:{no:'الأمر',date:'التاريخ',crop:'المحصول',field:'القطعة',activity:'النشاط',labor:'العمالة',status:'الحالة'}},
+actuals:{title:'التنفيذ الفعلي',item:'تنفيذ فعلي',cols:['date','woNo','crop','field','contractor','area','laborA','qty','perWorker','dayRate','cost','status'],fields:[
+ {k:'date',l:'تاريخ التنفيذ',t:'date',req:1},{k:'woNo',l:'أمر الشغل',t:'select',o:()=>S.tworders.map(w=>w.no),req:1},
+ {k:'crop',l:'المحصول',t:'calc',text:1,f:r=>(S.tworders.find(w=>w.no==r.woNo)||{}).crop||''},{k:'field',l:'القطعة',t:'calc',text:1,f:r=>(S.tworders.find(w=>w.no==r.woNo)||{}).field||''},
+ {k:'contractor',l:'المقاول',t:'text'},{k:'area',l:'المساحة (فدان)',t:'number'},{k:'laborA',l:'العمالة الفعلية (يوميات)',t:'number',req:1},{k:'hours',l:'ساعات العمل',t:'number'},{k:'qty',l:'الكمية المنفذة فعليًا',t:'number'},{k:'dayRate',l:'سعر اليومية الفعلي (جنيه)',t:'number'},{k:'cost',l:'التكلفة الفعلية (جنيه)',t:'calc',f:r=>num(r.laborA)*num(r.dayRate)},{k:'perWorker',l:'الإنتاج/عامل',t:'calc',f:r=>num(r.laborA)?Math.round(num(r.qty)/num(r.laborA)*100)/100:0},{k:'note',l:'ملاحظات',t:'textarea'}],
+ extra:r=>({status:r.status||'بانتظار المراجعة'}),L:{date:'التاريخ',woNo:'الأمر',crop:'المحصول',field:'القطعة',contractor:'المقاول',area:'المساحة',laborA:'اليوميات',qty:'الكمية',perWorker:'إنتاج/عامل',dayRate:'سعر اليومية',cost:'التكلفة',hours:'الساعات',status:'الحالة'}},
+insp:{title:'الفحص والبركس',item:'فحص',tab:{k:'kind',v:['فحص الخام','سكر خام','الفحص النهائي','سكر نهائي']},cols:['sampleNo','date','kind','yard','variety','netSample','minor','major','defTotal','exportPct','brix','trailer','inspector'],fields:[
+ {k:'kind',l:'نوع الفحص',t:'select',o:()=>['فحص الخام','سكر خام','الفحص النهائي','سكر نهائي'],req:1},{k:'sampleNo',l:'رقم العينة',t:'text',req:1},{k:'date',l:'تاريخ الفحص',t:'date',req:1},{k:'yard',l:'الحوشة',t:'text',req:1},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},{k:'engineer',l:'مهندس الحصاد',t:'text'},{k:'trailer',l:'رقم المقطورة',t:'text'},
+ {k:'units',l:'برانيك/عناقيد العينة',t:'number'},{k:'netSample',l:'صافي العينة (كجم)',t:'number',req:1},{k:'minor',l:'عيوب صغرى (كجم)',t:'number'},{k:'major',l:'عيوب عظمى (كجم)',t:'number'},
+ {k:'defTotal',l:'إجمالي العيوب (كجم)',t:'calc',f:r=>num(r.minor)+num(r.major)},
+ {k:'exportOk',l:'الصالح للتصدير (كجم)',t:'calc',f:r=>Math.max(0,num(r.netSample)-num(r.minor)-num(r.major))},
+ {k:'exportPct',l:'نسبة الصالح للتصدير %',t:'calc',f:r=>num(r.netSample)?Math.round((num(r.netSample)-num(r.minor)-num(r.major))/num(r.netSample)*1000)/10:0},
+ {k:'brix',l:'السكر %',t:'number'},{k:'inspector',l:'مهندس الفحص',t:'text',req:1}],
+ L:{sampleNo:'العينة',date:'التاريخ',kind:'النوع',yard:'الحوشة',variety:'الصنف',netSample:'صافي العينة',minor:'صغرى',major:'عظمى',defTotal:'العيوب',exportPct:'صالح %',brix:'السكر %',trailer:'المقطورة',inspector:'الفاحص'}},
+workers:{title:'العمال والمقاولين',item:'عامل',cols:['name','contractor'],fields:[{k:'name',l:'اسم العامل/البنت',t:'text',req:1},{k:'contractor',l:'المقاول',t:'text'}],L:{name:'الاسم',contractor:'المقاول'}},
+rates:{title:'معدلات التعبئة والمكافآت',item:'سجل معدل',cols:['date','crop','line','worker','contractor','baseDaily','actual','extra','shortfall','otPay','total'],fields:[
+ {k:'date',l:'التاريخ',t:'date',req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS},{k:'line',l:'السير',t:'select',o:()=>['A','B','C','D','E','F','G'],req:1},{k:'engineer',l:'مهندس التشغيل',t:'text',req:1},{k:'packType',l:'نوع التعبئة',t:'text',req:1},
+ {k:'worker',l:'العامل (ابحث أو اكتب اسم جديد)',t:'text',dl:()=>S.workers.map(w=>w.name),req:1},{k:'contractor',l:'المقاول',t:'text'},
+ {k:'baseDaily',l:'الأساسي اليومي (كرتونة)',t:'number',req:1},{k:'actual',l:'الإنتاج الفعلي (كرتونة)',t:'number',req:1},{k:'extraPrice',l:'سعر كرتونة الزيادة (جنيه)',t:'number'},{k:'otHours',l:'ساعات الإضافي',t:'number'},{k:'otRate',l:'معدل ساعة الإضافي (جنيه)',t:'number'},
+ {k:'extra',l:'مكافأة الزيادة (جنيه)',t:'calc',f:r=>Math.max(0,num(r.actual)-num(r.baseDaily))*num(r.extraPrice)},
+ {k:'shortfall',l:'عجز عن المعدل (كرتونة)',t:'calc',f:r=>Math.max(0,num(r.baseDaily)-num(r.actual))},
+ {k:'otPay',l:'أجر الإضافي (جنيه)',t:'calc',f:r=>num(r.otHours)*num(r.otRate)},
+ {k:'total',l:'إجمالي المستحق (جنيه)',t:'calc',f:r=>Math.max(0,num(r.actual)-num(r.baseDaily))*num(r.extraPrice)+num(r.otHours)*num(r.otRate)},{k:'note',l:'ملاحظات',t:'textarea'}],
+ L:{date:'التاريخ',crop:'المحصول',line:'السير',worker:'العامل',contractor:'المقاول',baseDaily:'الأساسي',actual:'الفعلي',extra:'مكافأة',shortfall:'العجز',otPay:'إضافي',total:'الإجمالي'}},
+materials:{title:'تعريف مواد التعبئة',item:'مادة',cols:['name','unit','opening'],fields:[{k:'name',l:'اسم المادة',t:'text',req:1},{k:'unit',l:'الوحدة',t:'text',req:1},{k:'opening',l:'رصيد افتتاحي',t:'number',req:1}],L:{name:'المادة',unit:'الوحدة',opening:'الرصيد الافتتاحي'}},
+moves:{title:'حركة مواد التعبئة',item:'حركة',cols:['date','material','type','qty','ref'],fields:[{k:'date',l:'التاريخ',t:'date',req:1},{k:'material',l:'المادة',t:'select',o:()=>S.materials.map(m=>m.name),req:1},{k:'type',l:'النوع',t:'select',o:()=>['وارد','صرف','تسوية'],req:1},{k:'qty',l:'الكمية',t:'number',req:1},{k:'ref',l:'مرجع',t:'text'}],L:{date:'التاريخ',material:'المادة',type:'النوع',qty:'الكمية',ref:'المرجع'}},
+weekly:{title:'الخطة الأسبوعية للإنتاج',item:'خطة أسبوعية',cols:['week','crop','plot','variety','qty','exportPct','expExport','dist','remain','reason'],fields:[
+ {k:'week',l:'بداية الأسبوع',t:'date',req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'plot',l:'الحوشة/القطعة',t:'text',req:1},{k:'variety',l:'الصنف',t:'select',o:vopts},{k:'qty',l:'الكمية الأسبوعية المخططة (كجم)',t:'number',req:1},{k:'exportPct',l:'نسبة التصدير %',t:'number'},
+ {k:'d1',l:'الجمعة',t:'number'},{k:'d2',l:'السبت',t:'number'},{k:'d3',l:'الأحد',t:'number'},{k:'d4',l:'الإثنين',t:'number'},{k:'d5',l:'الثلاثاء',t:'number'},{k:'d6',l:'الأربعاء',t:'number'},{k:'d7',l:'الخميس',t:'number'},
+ {k:'expExport',l:'الصادر المتوقع (كجم)',t:'calc',f:r=>num(r.qty)*num(r.exportPct)/100},
+ {k:'dist',l:'الموزع على الأيام',t:'calc',f:r=>[1,2,3,4,5,6,7].reduce((a,i)=>a+num(r['d'+i]),0)},
+ {k:'remain',l:'المتبقي بدون توزيع',t:'calc',f:r=>num(r.qty)-[1,2,3,4,5,6,7].reduce((a,i)=>a+num(r['d'+i]),0)},
+ {k:'reason',l:'سبب اختلاف مقصود (إن وجد)',t:'text'}],
+ L:{week:'الأسبوع',crop:'المحصول',plot:'الحوشة',variety:'الصنف',qty:'المخطط كجم',exportPct:'تصدير %',expExport:'صادر متوقع',dist:'موزع',remain:'متبقي',reason:'سبب الاختلاف'}}
+};
+Object.values(E).forEach(e=>{e.byk={};e.fields.forEach(f=>e.byk[f.k]=f)});
+function calcAll(e,r){const o={...r};e.fields.forEach(f=>{if(f.t==='calc')o[f.k]=f.f(o)});return o}
+
+/* ---------- menus ---------- */
+const MENU={station:[['h','المتابعة'],['dashboard','متابعة التشغيل'],['orders','أوامر شغل المحطة'],['h','تسجيل العمليات'],['receipts','استلام الخام'],['sorts','فرزة المحطة'],['pallets','التعبئة والباليتات'],['h','بعد التعبئة'],['insp','الفحص والبركس'],['qc','جودة الباليتات'],['cold','الثلاجة'],['shipping','الباكنج ليست والشحن'],['oneprint','باليتات وباركود OnePrint'],['h','العمالة والمواد'],['rates','معدلات التعبئة والمكافآت'],['workers','العمال والمقاولين'],['materials','مخزن مواد التعبئة'],['moves','حركة المواد'],['balances','أرصدة المواد'],['h','النظام'],['reports','السجلات والتقارير'],['settings','البيانات الأساسية']],
+ tech:[['h','المتابعة'],['dashboard','لوحة المكتب الفني'],['h','دورة العمل'],['plans','1. موازنة وخطط التنفيذ'],['weekly','الخطة الأسبوعية'],['tworders','2. أوامر الشغل'],['actuals','3. التنفيذ الفعلي'],['review','4. المراجعة والاعتماد'],['h','التقارير'],['reports','التقارير والتكلفة']],
+ mkt:[['dashboard','لوحة التسويق'],['customers','العملاء'],['offers','عروض الأسعار']]};
+const SEC={station:'محطة الفرز والتعبئة',tech:'المكتب الفني',mkt:'التسويق'};
+const ROLES={'مدير':{sec:['station','tech','mkt'],del:1},'مشرف محطة':{sec:['station'],del:0},'فاحص جودة':{sec:['station'],pg:['dashboard','insp','qc','reports'],del:0},'مكتب فني':{sec:['tech'],del:0},'مسؤول تسويق':{sec:['mkt'],del:0}};
+const role=()=>localStorage.getItem('fayed.role')||'مدير';
+const TASKS={'مدير':'راجع الأرصدة والتنبيهات واعتمد التنفيذ','مشرف محطة':'سجل الاستلام والفرزة والتعبئة','فاحص جودة':'سجل عينات الفحص واعتمد الباليتات','مكتب فني':'سجل التنفيذ الفعلي وراجع أوامر الشغل','مسؤول تسويق':'حدّث العروض وتابع الأوردرات'};
+
+/* ---------- helpers ---------- */
+function chart(title,labels,series,colors,leg){const mx=Math.max(1,...series.flat());const W=520,H=170,bw=W/labels.length;
+ return`<div class="card"><b>${title}</b><svg viewBox="0 0 ${W} ${H+24}" style="width:100%;max-height:210px;direction:ltr">${labels.map((l,i)=>series.map((sr,j)=>{const h=sr[i]/mx*H;const w=bw/(series.length+1);return`<rect x="${i*bw+w*(j+.5)}" y="${H-h}" width="${w}" height="${h}" rx="3" fill="${colors[j]}"><title>${fmt(sr[i])}</title></rect>`}).join('')+`<text x="${i*bw+bw/2}" y="${H+16}" font-size="11" text-anchor="middle" fill="#66756d">${l}</text>`).join('')}</svg><small>${leg||(series.length>1?'الأخضر خام، البرتقالي معبأ':'')}</small></div>`}
+function last7(){const a=[];for(let i=6;i>=0;i--){a.push(new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(Date.now()-i*864e5)))}return a}
+
+const seasonRows=a=>a.filter(r=>!r.date||(r.date>=S.settings.start&&r.date<=S.settings.end));
+const sum=(a,k)=>a.reduce((s,r)=>s+num(r[k]),0);
+function table(cols,rows,fl,act){if(!rows.length)return'<div class="empty">لا توجد بيانات بعد</div>';
+ return`<div class="tw"><table><tr>${cols.map(c=>`<th>${fl[c]||c}</th>`).join('')}${act?'<th></th>':''}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${typeof r[c]==='number'?'num':''}">${cell(c,r[c])}</td>`).join('')}${act?`<td>${act(r)}</td>`:''}</tr>`).join('')}</table></div>`}
+function cell(c,v){if(v==null||v==='')return'—';if(typeof v==='number')return fmt(v);if(/date|Date|^week$/.test(c)&&/^\d{4}-/.test(v))return`<span class="num">${fdate(v)}</span>`;
+ if(['معتمد','مرفوض','معلق','مسودة','بانتظار المراجعة'].includes(v))return`<span class="badge ${v=='معتمد'?'b-ok':v=='مرفوض'?'b-no':'b-w'}">${v}</span>`;return esc(v)}
+
+/* ---------- form modal ---------- */
+function openForm(key,id,done){const e=E[key];let rec=id?S[key].find(r=>r.id===id):null;let st={...(rec||{})};
+ e.fields.forEach(f=>{if(st[f.k]==null){st[f.k]=f.def!=null?f.def:(f.t==='date'?today():'')}});
+ if(e.tab&&!id&&window._tab&&window._tab[key])st[e.tab.k]=window._tab[key];
+ const steps=[...new Set(e.fields.filter(f=>f.step).map(f=>f.step))];let cur=0;
+ const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);
+ const fieldsOf=i=>steps.length?e.fields.filter(f=>{let s=null;for(const g of e.fields){if(g.step)s=g.step;if(g===f)break}return s===steps[i]}):e.fields;
+ function paint(){st=calcAll(e,st);const fs=fieldsOf(cur);
+  ov.innerHTML=`<div class="modal"><h3 style="margin-top:0">${id?'تعديل':'إضافة'} ${e.item}</h3>
+  ${steps.length?`<div class="steps">${steps.map((s,i)=>`<span class="${i==cur?'on':i<cur?'done':''}">${i+1}. ${s}</span>`).join('')}</div>`:''}
+  <div class="grid">${fs.map(f=>{const v=st[f.k];let inp;
+   if(f.t==='calc')inp=`<input readonly data-k="${f.k}" value="${f.text?esc(v):fmt(v)}">`;
+   else if(f.t==='select')inp=`<select data-k="${f.k}">${f.o().includes('')?'':'<option value="">اختر...</option>'}${f.o().map(o=>`<option ${o==v?'selected':''} value="${esc(o)}">${esc(o)||'—'}</option>`).join('')}${v&&!f.o().includes(v)?`<option selected>${esc(v)}</option>`:''}</select>`;
+   else if(f.t==='textarea')inp=`<textarea rows="2" data-k="${f.k}">${esc(v)}</textarea>`;
+   else if(f.dl)inp=`<input data-k="${f.k}" list="dl_${f.k}" value="${esc(v)}" placeholder="اكتب للبحث"><datalist id="dl_${f.k}">${f.dl().map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`;
+   else inp=`<input data-k="${f.k}" type="${f.t==='number'?'number':f.t}" ${f.t==='number'?'step="any" min="0" inputmode="decimal"':''} value="${esc(v)}">`;
+   return`<div><label>${f.l}${f.req?' <i>*</i>':''}</label>${inp}</div>`}).join('')}</div>
+  <div id="err"></div>
+  ${key==='pallets'&&cur===0&&!id?`<label style="margin-top:10px"><input type="checkbox" id="multi" style="width:auto"> تسجيل مجموعة باليتات لنفس الأوردر</label><div id="mn" style="display:none;margin-top:6px"><label>عدد الباليتات</label><input id="mcount" type="number" min="2" value="2"></div>`:''}
+  <div class="tools" style="margin-top:14px"><button class="btn s" id="cx">إلغاء</button><span style="flex:1"></span>
+  ${cur>0?'<button class="btn s" id="pv">السابق</button>':''}
+  ${steps.length&&cur<steps.length-1?'<button class="btn" id="nx">التالي</button>':(id?'':'<button class="btn s" id="sv2">حفظ وإضافة آخر</button> ')+'<button class="btn" id="sv">حفظ</button>'}</div></div>`;
+  ov.querySelectorAll('[data-k]').forEach(el=>{el.oninput=el.onchange=()=>{if(el.readOnly)return;st[el.dataset.k]=el.value;const prevF=document.activeElement;st=calcAll(e,st);
+    ov.querySelectorAll('input[readonly]').forEach(r=>{const f=e.byk[r.dataset.k];r.value=f.text?st[f.k]:fmt(st[f.k])});
+    if(el.tagName==='SELECT'&&(el.dataset.k==='orderNo'))paint()}});
+  const m=$('#multi',ov);if(m)m.onchange=()=>$('#mn',ov).style.display=m.checked?'block':'none';
+  $('#cx',ov).onclick=()=>ov.remove();
+  if($('#pv',ov))$('#pv',ov).onclick=()=>{cur--;paint()};
+  const chk=()=>{const miss=fieldsOf(cur).filter(f=>f.req&&(st[f.k]===''||st[f.k]==null));if(miss.length){$('#err',ov).innerHTML=`<div class="alert e">أكمل الحقول المطلوبة: ${miss.map(f=>f.l).join('، ')}</div>`;return false}return true};
+  if($('#nx',ov))$('#nx',ov).onclick=()=>{if(chk()){cur++;paint()}};
+  const again={v:0};
+  if($('#sv2',ov))$('#sv2',ov).onclick=()=>{again.v=1;$('#sv',ov).click()};
+  if($('#sv',ov))$('#sv',ov).onclick=()=>{
+   for(let i=0;i<Math.max(1,steps.length);i++){const keep=cur;cur=i;const ok=chk();if(!ok){if(steps.length){paint();$('#err',ov).innerHTML=`<div class="alert e">يوجد حقول مطلوبة ناقصة في خطوة: ${steps[i]}</div>`}return}cur=keep}
+   const bad=validate(key,st);if(bad){$('#err',ov).innerHTML=`<div class="alert e">${bad}</div>`;return}
+   const d=st.date;if(d&&(d<S.settings.start||d>S.settings.end)&&!confirm('التاريخ خارج الموسم الحالي ('+fdate(S.settings.start)+' - '+fdate(S.settings.end)+'). متابعة؟'))return;
+   if(key==='pallets'&&!id&&S.pallets.some(p=>p.palletNo===st.palletNo)){$('#err',ov).innerHTML='<div class="alert e">رقم الباليت مستخدم بالفعل.</div>';return}
+   const base={...st,...(e.extra?e.extra(rec||{}):{})};
+   if(id){Object.assign(rec,base)}else{
+    const mm=$('#multi',ov);const n=mm&&mm.checked?Math.max(2,parseInt($('#mcount',ov).value)||2):1;
+    for(let i=0;i<n;i++){const r={...base,id:uid()};if(n>1)r.palletNo=base.palletNo+'-'+(i+1);S[key].push(r)}}
+   if(key==='pallets'&&!id)consume(base.cartons,base.palletNo);save();ov.remove();done();if(again.v)openForm(key,null,done)}}
+ paint()}
+
+function validate(key,r){
+ if(key==='receipts'){if(num(r.gross)<=num(r.tare))return'الوزن الإجمالي لازم يكون أكبر من وزن المقطورة الفارغة.';if(num(r.net)<=0)return'صافي الخام صفر أو سالب. راجع الأوزان.'}
+ if(key==='sorts'&&num(r.net)<=0)return'صافي الفرزة صفر أو سالب. راجع الأوزان.';
+ if(key==='pallets'){if(num(r.cartons)<=0||num(r.cnet)<=0)return'عدد الكراتين ووزن الكرتونة لازم يكونوا أكبر من صفر.';if(r.v2&&(num(r.mix1)<=0||num(r.mix1)>=100))return'مع الصنف الثاني، نسبة الصنف الأول لازم تكون بين 1 و99.';
+  const raw=sum(S.receipts.map(x=>calcAll(E.receipts,x)),'net');const used=sum(S.pallets.map(x=>calcAll(E.pallets,x)),'net')+sum(S.sorts.map(x=>calcAll(E.sorts,x)),'net');if(S.receipts.length&&used+num(r.net)>raw)return'مجموع المعبأ والفرزة هيزيد عن الخام المستلم ('+fmt(raw)+' كجم). سجّل الاستلام أولًا.'}
+ if(key==='insp'&&num(r.minor)+num(r.major)>num(r.netSample))return'العيوب أكبر من صافي العينة.';
+ if(key==='weekly'&&num(r.dist)>num(r.qty)&&!r.reason)return'الموزع على الأيام أكبر من الكمية الأسبوعية. اكتب سبب الاختلاف أو صحح الأرقام.';
+ if(key==='rates'&&num(r.actual)<0)return'الإنتاج الفعلي لا يكون سالبًا.';
+ return''}
+/* ---------- generic CRUD page ---------- */
+function crud(key,extraCols){const e=E[key];let q=location.hash.includes('q=')?decodeURIComponent(location.hash.split('q=')[1]):'';
+ window._tab=window._tab||{};const tb=e.tab;const tv=tb?(window._tab[key]||''):'';
+ const rows=S[key].filter(r=>(!tb||!tv||r[tb.k]===tv)&&(!q||JSON.stringify(r).includes(q))).slice().reverse();
+ return`<h2>${e.title}</h2>${tb?`<div class="tools"><button class="btn ${tv?'s':''}" data-tab="${key}:">الكل</button>${tb.v.map(v=>`<button class="btn ${tv===v?'':'s'}" data-tab="${key}:${v}">${v}</button>`).join('')}</div>`:''}<div class="tools"><button class="btn" data-new="${key}">+ ${e.item} جديد</button><input id="srch" placeholder="بحث..." style="max-width:220px" value="${esc(q)}"><button class="btn s" data-csv="${key}">تصدير Excel (CSV)</button><button class="btn s" onclick="print()">طباعة</button></div>
+ ${table(e.cols,rows.map(r=>({...calcAll(e,r)})),e.L,r=>`<button class="btn s sm" data-edit="${key}:${r.id}">تعديل</button> ${ROLES[role()].del?`<button class="btn d" data-del="${key}:${r.id}">حذف</button>`:''}`)}<p style="color:var(--mut)">${rows.length} سجل</p>`}
+
+/* ---------- pages ---------- */
+function dashStation(){const R=seasonRows(S.receipts),So=seasonRows(S.sorts),P=seasonRows(S.pallets);
+ const filt=window._crop||'';const fr=a=>filt?a.filter(r=>r.crop===filt||(!r.crop&&true)):a;
+ const raw=sum(fr(R).map(r=>calcAll(E.receipts,r)),'net'),srt=sum(fr(So).map(r=>calcAll(E.sorts,r)),'net'),pk=sum(fr(P).map(r=>calcAll(E.pallets,r)),'net'),ev=sum(fr(P).map(r=>calcAll(E.pallets,r)),'evap');
+ const bal=raw-srt-pk-ev;
+ const byCrop=CROPS.map(c=>({c,raw:sum(R.filter(r=>r.crop===c).map(r=>calcAll(E.receipts,r)),'net'),pk:sum(P.filter(p=>(S.orders.find(o=>o.no==p.orderNo)||{}).crop===c).map(r=>calcAll(E.pallets,r)),'net')}));
+ const mx=Math.max(1,...byCrop.map(b=>Math.max(b.raw,b.pk)));
+ return`<h2>متابعة التشغيل</h2><div class="alert i">الموسم: ${S.settings.season} (${fdate(S.settings.start)} إلى ${fdate(S.settings.end)}). كل الأرقام تحت من نفس الفترة ونفس مصدر البيانات. "—" معناها لا توجد بيانات وليست صفر.</div>
+ <div class="tools"><label style="margin:0">المحصول</label><select id="cropf" style="max-width:160px"><option value="">الكل</option>${CROPS.map(c=>`<option ${c==filt?'selected':''}>${c}</option>`).join('')}</select></div>
+ <div class="kpis">${[['صافي الخام',R.length?raw:null],['فرزة المحطة',So.length?srt:null],['الإنتاج المعبأ',P.length?pk:null],['البخر المحسوب',P.length?ev:null],['ميزان الخام والتعبئة',R.length?bal:null]].map(([l,v])=>`<div class="kpi"><small>${l}</small><div>${fmt(v)} <u>كجم</u></div></div>`).join('')}</div>
+ ${(pk+ev+srt>raw&&R.length+P.length)?'<div class="alert e">تنبيه: المعبأ + الفرزة + البخر أكبر من الخام المستلم. غالبًا استلام ناقص التسجيل. راجع سجلات الاستلام.</div>':''}
+ <h3>مسار العمل</h3><div class="flow"><a href="#/station/receipts"><span>01</span>استلام الخام</a><a href="#/station/sorts"><span>02</span>الفرزة</a><a href="#/station/pallets"><span>03</span>التعبئة والباليتات</a><a href="#/station/qc"><span>04</span>الفحص والاعتماد</a><a href="#/station/cold"><span>05</span>الثلاجة</a><a href="#/station/shipping"><span>06</span>الشحن</a></div>
+ ${(()=>{const d=last7();return chart('آخر 7 أيام: خام مقابل معبأ (كجم)',d.map(x=>x.slice(5).split('-').reverse().join('/')),[d.map(x=>sum(S.receipts.filter(r=>r.date===x).map(r=>calcAll(E.receipts,r)),'net')),d.map(x=>sum(S.pallets.filter(r=>r.date===x).map(r=>calcAll(E.pallets,r)),'net'))],['#1f6f4a','#d28b1a'])})()}
+ <div class="card"><h3 style="margin-top:0">الخام مقابل المعبأ حسب المحصول</h3>${byCrop.map(b=>`<div style="margin:8px 0"><b>${b.c}</b> <small class="num">خام ${fmt(b.raw)} / معبأ ${fmt(b.pk)} كجم</small><div class="bar"><i style="width:${b.raw/mx*100}%"></i></div><div class="bar" style="margin-top:3px"><i style="width:${b.pk/mx*100}%;background:#d28b1a"></i></div></div>`).join('')}<small>الأخضر خام، البرتقالي معبأ</small></div>`}
+function cold(){const st=['استلام المنتج','تبريد سريع','نقل للتخزين','جاهز للشحن','خرج'];
+ const P=S.pallets;return`<h2>الثلاجة</h2><div class="flow">${st.map((s,i)=>`<a href="javascript:void 0"><span>${i+1}</span>${s}<span>${P.filter(p=>p.status===s).length} باليت</span></a>`).join('')}</div>
+ <p style="color:var(--mut)">الرصيد بيتخصم مرة واحدة عند تأكيد الخروج. الحجز للشحن لا يخصم.</p>
+ ${stock(P)}
+ ${P.length?`<div class="tw"><table><tr><th>الباليت</th><th>المحصول</th><th>الكراتين</th><th>الصافي</th><th>الفحص</th><th>الحالة</th><th></th></tr>${P.map(p=>{const q=S.qc.filter(x=>x.palletNo===p.palletNo).slice(-1)[0];const c=calcAll(E.pallets,p);const i=st.indexOf(p.status);
+  return`<tr><td>${esc(p.palletNo)}</td><td>${esc(c.crop)}</td><td class="num">${fmt(p.cartons)}</td><td class="num">${fmt(c.net)}</td><td>${q?cell('d',q.decision):'—'}</td><td><span class="badge">${p.status}</span></td><td>${i<3?`<button class="btn s sm" data-adv="${p.id}">نقل إلى: ${st[i+1]}</button>`:i==3?'<span style="color:var(--mut)">من صفحة الشحن</span>':''}</td></tr>`}).join('')}</table></div>`:'<div class="empty">لا توجد باليتات</div>'}`}
+function stock(P){const live=P.filter(p=>p.status!=='خرج');const res=live.filter(p=>p.status==='محجوز للشحن');const kg=a=>a.reduce((s,p)=>s+num(calcAll(E.pallets,p).net),0);
+ const by=(a,f)=>{const g={};a.forEach(p=>{const k=f(p)||'—';g[k]=g[k]||{n:0,k:0,c:0};g[k].n++;g[k].c+=num(p.cartons);g[k].k+=num(calcAll(E.pallets,p).net)});return g};
+ const blk=(t,a)=>`<div class="card" style="margin:0"><b>${t}</b><div class="kpi" style="border:0;padding:6px 0"><div>${a.length} <u>باليت</u></div></div><small class="num">${fmt(kg(a))} كجم · ${fmt(a.reduce((s,p)=>s+num(p.cartons),0))} كرتونة</small></div>`;
+ const g=by(live,p=>p.v1),h=by(live,p=>calcAll(E.pallets,p).customer);
+ return`<div class="wsg" style="margin-bottom:12px">${blk('الرصيد الحالي',live)}${blk('محجوز للشحن',res)}${blk('الرصيد بعد الحجز',live.filter(p=>p.status!=='محجوز للشحن'))}</div>
+ <div class="grid" style="margin-bottom:12px"><div>${table(['k','n','c'],Object.entries(g).map(([k,v])=>({k,...v})),{k:'الرصيد حسب الصنف',n:'باليت',c:'كراتين'})}</div><div>${table(['k','n','c'],Object.entries(h).map(([k,v])=>({k,...v})),{k:'الرصيد حسب العميل',n:'باليت',c:'كراتين'})}</div></div>`}
+function shipping(){const ready=S.pallets.filter(p=>p.status==='جاهز للشحن');
+ const ok=p=>{const q=S.qc.filter(x=>x.palletNo===p.palletNo).slice(-1)[0];return q&&q.decision==='معتمد'};
+ return`<h2>الباكنج ليست والشحن</h2><div class="alert i">لا يخرج باليت إلا بعد اعتماد الفحص. الشحنة تحجز أولًا، وبعدها تأكيد الخروج بيخصم من الرصيد.</div>
+ <div class="card"><h3 style="margin-top:0">باليتات جاهزة للشحن</h3>${ready.length?ready.map(p=>`<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" style="width:auto" class="shp" value="${p.id}" ${ok(p)?'':'disabled'}> ${esc(p.palletNo)} - ${esc(calcAll(E.pallets,p).customer)} - ${fmt(calcAll(E.pallets,p).net)} كجم ${ok(p)?'':'<span class="badge b-no">غير معتمد</span>'}</label>`).join(''):'<div class="empty">لا يوجد</div>'}
+ <div class="tools" style="margin-top:10px"><input id="shipTo" placeholder="رقم السيارة / الحاوية" style="max-width:240px"><button class="btn" id="mkship">حجز شحنة</button></div></div>
+ <h3>الشحنات</h3>${S.shipments.length?`<div class="tw"><table><tr><th>الرقم</th><th>التاريخ</th><th>السيارة</th><th>الباليتات</th><th>الحالة</th><th></th></tr>${S.shipments.map(s=>`<tr><td>${s.no}</td><td class="num">${fdate(s.date)}</td><td>${esc(s.truck)}</td><td>${s.pallets.length}</td><td><span class="badge ${s.status==='خرجت'?'b-ok':'b-w'}">${s.status}</span></td><td>${s.status==='محجوزة'?`<button class="btn sm" data-exit="${s.id}">تأكيد الخروج</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد شحنات</div>'}`}
+function review(){const A=S.actuals;return`<h2>مراجعة واعتماد التنفيذ</h2>${A.length?table(E.actuals.cols,A.map(r=>calcAll(E.actuals,r)),E.actuals.L,r=>r.status==='بانتظار المراجعة'?`<button class="btn sm" data-rv="${r.id}:معتمد">اعتماد</button> <button class="btn d" data-rv="${r.id}:مرفوض">رفض</button>`:''):'<div class="empty">لا يوجد تنفيذ للمراجعة</div>'}`}
+function techDash(){const f=window._tcrop||'';const fl=a=>f?a.filter(r=>r.crop===f):a;
+ return`<h2>لوحة المكتب الفني</h2><div class="tools"><button class="btn ${f?'s':''}" data-tc="">كل المحاصيل</button>${CROPS.map(c=>`<button class="btn ${f===c?'':'s'}" data-tc="${c}">${c}</button>`).join('')}</div>
+ <div class="kpis"><div class="kpi"><small>بنود الخطة (مسودة)</small><div>${fmt(fl(S.plans).filter(p=>p.status==='مسودة').length)}</div></div><div class="kpi"><small>أوامر الشغل</small><div>${fmt(fl(S.tworders).length)}</div></div><div class="kpi"><small>بانتظار الاعتماد</small><div>${fmt(fl(S.actuals).filter(a=>a.status==='بانتظار المراجعة').length)}</div></div><div class="kpi"><small>تنفيذ معتمد</small><div>${fmt(fl(S.actuals).filter(a=>a.status==='معتمد').length)}</div></div></div>
+ <h3>دورة العمل</h3><div class="flow"><a href="#/tech/plans"><span>01</span>الخطة</a><a href="#/tech/tworders"><span>02</span>أمر الشغل</a><a href="#/tech/actuals"><span>03</span>التنفيذ الفعلي</a><a href="#/tech/review"><span>04</span>المراجعة</a></div>
+ <h3>اختصارات اليوم</h3><div class="wsg"><a href="#/tech/actuals"><b>تسجيل التنفيذ الفعلي</b><small>سجل ما تم في الحقل اليوم</small></a><a href="#/tech/tworders"><b>توزيع الأعمال والعمالة</b><small>أوامر الشغل والعمالة</small></a><a href="#/tech/review"><b>مراجعة واعتماد التنفيذ</b><small>اعتماد أو رفض</small></a></div>`}
+function reports(sec){if(sec==='tech'){const a=S.actuals.filter(x=>x.status==='معتمد').map(r=>calcAll(E.actuals,r));const g={};a.forEach(r=>{const k=r.crop||'—';g[k]=g[k]||{n:0,l:0,h:0,c:0};g[k].n++;g[k].l+=num(r.laborA);g[k].h+=num(r.hours);g[k].c+=num(r.cost)});
+ return`<h2>التقارير والتحليل</h2>${Object.keys(g).length?table(['c','n','l','h','c2'],Object.entries(g).map(([c,v])=>({c,n:v.n,l:v.l,h:v.h,c2:v.c})),{c:'المحصول',n:'عدد التنفيذات المعتمدة',l:'إجمالي اليوميات',h:'إجمالي الساعات',c2:'التكلفة الفعلية (جنيه)'}):'<div class="empty">لا توجد تنفيذات معتمدة</div>'}`}
+ const R=seasonRows(S.receipts).map(r=>calcAll(E.receipts,r));const g={};R.forEach(r=>{const k=r.yard||'—';g[k]=(g[k]||0)+num(r.net)});
+ const dd=window._rd||today();const dr=S.receipts.filter(r=>r.date===dd).map(r=>calcAll(E.receipts,r)),dp=S.pallets.filter(r=>r.date===dd).map(r=>calcAll(E.pallets,r));
+ const ins={};S.insp.filter(i=>i.kind==='فحص الخام').map(i=>calcAll(E.insp,i)).forEach(i=>{const k=i.yard||'—';ins[k]=ins[k]||{n:0,net:0,d:0};ins[k].n++;ins[k].net+=num(i.netSample);ins[k].d+=num(i.defTotal)});
+ const daily=`<div class="card"><h3 style="margin-top:0">تقرير الحصاد والتعبئة اليومي</h3><div class="tools"><input type="date" id="rd" value="${dd}" style="max-width:180px"></div><div class="kpis"><div class="kpi"><small>خام مستلم</small><div>${fmt(sum(dr,'net'))} <u>كجم</u></div></div><div class="kpi"><small>باليتات معبأة</small><div>${dp.length}</div></div><div class="kpi"><small>صافي المعبأ</small><div>${fmt(sum(dp,'net'))} <u>كجم</u></div></div><div class="kpi"><small>البخر</small><div>${fmt(sum(dp,'evap'))} <u>كجم</u></div></div></div></div>`;
+ const insR=Object.keys(ins).length?`<h3>تقرير فحص الخام حسب الحوشة</h3>${table(['y','n','net','d','p'],Object.entries(ins).map(([y,v])=>({y,n:v.n,net:v.net,d:v.d,p:v.net?Math.round(v.d/v.net*1000)/10:0})),{y:'الحوشة',n:'عدد العينات',net:'صافي العينات كجم',d:'العيوب كجم',p:'العيوب %'})}`:'';
+ return`<h2>السجلات والتقارير</h2>${daily}${insR}<h3>صافي الخام حسب الحوشة</h3>${Object.keys(g).length?table(['y','n'],Object.entries(g).map(([y,n])=>({y,n})),{y:'الحوشة',n:'صافي الخام كجم'}):'<div class="empty">لا توجد بيانات</div>'}<div class="tools"><button class="btn s" onclick="print()">طباعة التقرير</button></div><p style="color:var(--mut)">التوقيت المعتمد: القاهرة. وقت الطباعة: <span class="num">${new Date().toLocaleString('en-GB',{timeZone:TZ})}</span></p>`}
+function settings(){const s=S.settings;return`<h2>البيانات الأساسية</h2><div class="card"><h3 style="margin-top:0">الموسم (مصدر واحد لكل الصفحات)</h3><div class="grid"><div><label>اسم الموسم</label><input data-s="season" value="${esc(s.season)}"></div><div><label>بداية الموسم</label><input type="date" data-s="start" value="${s.start}"></div><div><label>نهاية الموسم</label><input type="date" data-s="end" value="${s.end}"></div><div><label>وزن البرنيكة الفارغة (كجم)</label><input type="number" step="any" data-s="crateTare" value="${s.crateTare}"></div></div><p style="color:var(--mut)">وزن البرنيكة قيمة افتراضية مؤقتة، عدلها حسب الواقع.</p></div>
+ <div class="card"><h3 style="margin-top:0">الأصناف حسب المحصول</h3>${CROPS.map(c=>`<div style="margin:6px 0"><b>${c}:</b> ${S.varieties[c].map(v=>`<span class="tile" style="padding:3px 10px">${esc(v)}</span>`).join('')} <button class="btn s sm" data-addv="${c}">+ صنف</button></div>`).join('')}</div>
+ <div class="card"><h3 style="margin-top:0">البيانات</h3><button class="btn s" id="demo">تحميل بيانات تجريبية</button> <button class="btn d" id="wipe">مسح كل البيانات</button></div>`}
+function consume(n,ref){const m=S.materials.find(x=>x.name==='كرتون');if(m&&num(n))S.moves.push({id:uid(),date:today(),material:'كرتون',type:'صرف',qty:num(n),ref:'باليت '+ref});const p=S.materials.find(x=>x.name==='باليت خشب');if(p)S.moves.push({id:uid(),date:today(),material:'باليت خشب',type:'صرف',qty:1,ref:'باليت '+ref})}
+function bal(name){const m=S.materials.find(x=>x.name===name);let b=num(m&&m.opening);S.moves.filter(x=>x.material===name).forEach(x=>{b+=x.type==='وارد'?num(x.qty):x.type==='صرف'?-num(x.qty):num(x.qty)});return b}
+function balances(){return`<h2>أرصدة مواد التعبئة</h2><div class="alert i">الصرف بيتسجل تلقائيًا عند تسجيل باليت (كرتون = عدد الكراتين، وباليت خشب = 1). المواد تتعرّف من صفحة "مخزن مواد التعبئة".</div>${S.materials.length?table(['n','u','o','b'],S.materials.map(m=>({n:m.name,u:m.unit,o:num(m.opening),b:bal(m.name)})),{n:'المادة',u:'الوحدة',o:'الافتتاحي',b:'الرصيد الحالي'}):'<div class="empty">عرّف مادة أولًا</div>'}${S.materials.some(m=>bal(m.name)<0)?'<div class="alert e">تنبيه: يوجد رصيد سالب. راجع حركة الوارد.</div>':''}`}
+function sscc(p){let h=7;for(const c of String(p))h=(h*31+c.charCodeAt(0))%1000000007;return'(00) 3 6281234 '+String(h).padStart(9,'0').slice(0,9)+' 0'}
+function oneprint(){const P=S.pallets;return`<h2>باليتات وباركود OnePrint</h2><div class="alert">عرض تجريبي: في النسخة الحقيقية بيتم الربط بـ OnePrint (GS1) للقراءة فقط. هنا الباركود (SSCC) مولّد تجريبيًا من رقم الباليت، وليس رقمًا حقيقيًا.</div><div class="tools"><button class="btn s" id="optest">اختبار اتصال</button><button class="btn s" onclick="print()">طباعة الملصقات</button><span id="opmsg"></span></div>${P.length?`<div class="wsg">${P.map(p=>{const c=calcAll(E.pallets,p);return`<div class="card" style="margin:0"><b>${esc(p.palletNo)}</b> <span class="badge">${esc(p.status)}</span><div class="num" style="font-size:13px;margin:6px 0">${sscc(p.palletNo)}</div><div style="height:34px;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 5px,#fff 5px 8px)"></div><small>${esc(c.customer)} · ${fmt(p.cartons)} كرتونة · ${fmt(c.net)} كجم</small></div>`}).join('')}</div>`:'<div class="empty">لا توجد باليتات</div>'}`}
+function home(){const r=role();const todo=[];
+ const noQc=S.pallets.filter(p=>!S.qc.some(q=>q.palletNo===p.palletNo));if(noQc.length)todo.push(['#/station/qc',`${noQc.length} باليت بدون فحص جودة`]);
+ const pend=S.actuals.filter(a=>a.status==='بانتظار المراجعة').length;if(pend)todo.push(['#/tech/review',`${pend} تنفيذ بانتظار الاعتماد`]);
+ const draft=S.plans.filter(p=>p.status==='مسودة').length;if(draft)todo.push(['#/tech/plans',`${draft} بند خطة مسودة`]);
+ const resv=S.shipments.filter(s=>s.status==='محجوزة').length;if(resv)todo.push(['#/station/shipping',`${resv} شحنة محجوزة بانتظار الخروج`]);
+ if(!S.receipts.some(x=>x.date===today()))todo.push(['#/station/receipts','لا يوجد استلام خام مسجل اليوم']);
+ return`<h2>الرئيسية</h2><div class="alert i">الدور الحالي: <b>${r}</b>. ${TASKS[r]}.</div><div class="wsg">${ROLES[r].sec.map(k=>`<a href="#/${k}/dashboard"><b>${SEC[k]}</b><small>فتح القسم</small></a>`).join('')}</div><h3>مطلوب اليوم</h3>${todo.length?todo.map(t=>`<div class="card"><a href="${t[0]}" style="color:var(--g);text-decoration:none">${t[1]} ←</a></div>`).join(''):'<div class="empty">لا توجد مهام معلقة</div>'}`}
+function mktDash(){const exp={};S.weekly.forEach(w=>exp[w.crop]=(exp[w.crop]||0)+num(w.qty));const al={};S.orders.forEach(o=>al[o.crop]=(al[o.crop]||0)+num(o.cartonsReq)*num(o.cartonKg));
+ const crops=CROPS.filter(c=>exp[c]||al[c]);const acc=S.offers.filter(o=>o.status==='مقبول');
+ return`<h2>لوحة التسويق</h2><div class="kpis"><div class="kpi"><small>العملاء</small><div>${S.customers.length}</div></div><div class="kpi"><small>عروض مفتوحة</small><div>${S.offers.filter(o=>['مسودة','مرسل'].includes(o.status)).length}</div></div><div class="kpi"><small>عروض مقبولة (جنيه)</small><div>${fmt(sum(acc.map(o=>calcAll(E.offers,o)),'total'))}</div></div><div class="kpi"><small>مخصص للأوردرات (كجم)</small><div>${fmt(Object.values(al).reduce((a,b)=>a+b,0))}</div></div></div>
+ ${crops.length?chart('الإنتاج المتوقع مقابل المخصص للعملاء (كجم)',crops,[crops.map(c=>exp[c]||0),crops.map(c=>al[c]||0)],['#1f6f4a','#d28b1a'],'الأخضر المتوقع، البرتقالي المخصص'):'<div class="empty">أدخل خطة أسبوعية وأوامر شغل لتظهر المقارنة</div>'}
+ <div class="alert">الأخضر المتوقع من الخطة الأسبوعية، البرتقالي المخصص في أوامر شغل المحطة.</div>`}
+
+function seed(){const t=new Date().getFullYear();const d=n=>{const x=new Date(Date.now()+n*864e5);return new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(x)};
+ S.orders=[{id:uid(),no:'ORD-001',date:d(-5),customer:'عميل تجريبي 1',crop:'عنب',harvestKg:12000,cartonsReq:800,cartonKg:8.5,shipDate:d(3)},{id:uid(),no:'ORD-002',date:d(-4),customer:'عميل تجريبي 2',crop:'خوخ',harvestKg:5000,cartonsReq:600,cartonKg:6,shipDate:d(5)}];
+ S.receipts=[{id:uid(),date:d(-3),yard:'حوشة 1',trailer:'T-101',crop:'عنب',variety:'سكري',gross:9800,tare:4200,crates:300,gsw:150},{id:uid(),date:d(-2),yard:'حوشة 2',trailer:'T-102',crop:'خوخ',variety:'خوخ مبكر',gross:7600,tare:3900,crates:250,gsw:0}];
+ S.sorts=[{id:uid(),date:d(-2),crop:'عنب',variety:'سكري',sortType:'سوق محلي',crates:100,gross:1650}];
+ S.moves=[{id:uid(),date:d(-1),material:'كرتون',type:'صرف',qty:80,ref:'باليت P-001'}];S.pallets=[{id:uid(),date:d(-1),orderNo:'ORD-001',palletNo:'P-001',palletType:'أوروبي',spec:'30×40',method:'كرتون مفتوح',v1:'سكري',v2:'',mix1:100,cartons:80,cnet:8.5,evapC:40,grade:'ممتاز',line:'1',sup:'م. تجريبي',status:'استلام المنتج'}];
+ S.materials=[{id:uid(),name:'كرتون',unit:'قطعة',opening:5000},{id:uid(),name:'باليت خشب',unit:'قطعة',opening:100}];S.workers=[{id:uid(),name:'عاملة تجريبية 1',contractor:'مقاول تجريبي'},{id:uid(),name:'عاملة تجريبية 2',contractor:'مقاول تجريبي'}];
+ S.insp=[{id:uid(),kind:'فحص الخام',sampleNo:'S-001',date:d(-3),yard:'حوشة 1',variety:'سكري',netSample:20,minor:1.2,major:0.8,brix:17.5,inspector:'م. تجريبي'}];
+ S.rates=[{id:uid(),date:d(-1),crop:'عنب',line:'A',engineer:'م. تجريبي',packType:'كرتون مفتوح',worker:'عاملة تجريبية 1',contractor:'مقاول تجريبي',baseDaily:120,actual:140,extraPrice:1.5,otHours:2,otRate:15}];
+ S.weekly=[{id:uid(),week:d(0),crop:'عنب',plot:'حوشة 1',variety:'سكري',qty:30000,exportPct:85,d1:5000,d2:5000,d3:5000,d4:5000,d5:5000}];
+ S.plans=[{id:uid(),week:d(0),crop:'عنب',field:'قطعة 1',activity:'ري',labor:6,status:'مسودة'}];
+ S.tworders=[{id:uid(),no:'WO-001',date:d(0),crop:'عنب',field:'قطعة 1',activity:'ري',labor:6,sup:'م. تجريبي',status:'معتمد'}];
+ S.actuals=[{id:uid(),date:d(0),woNo:'WO-001',contractor:'مقاول تجريبي',area:2,laborA:5,hours:6,qty:2,dayRate:250,status:'بانتظار المراجعة'}];save()}
+
+/* ---------- router ---------- */
+function route(){const R=ROLES[role()];const h0=(location.hash||'').split('?')[0].replace('#/','').split('/');if(!h0[0]||h0[0]==='home'){renderHome();return}
+ const h=(location.hash||'#/station/dashboard').split('?')[0].replace('#/','').split('/');let sec=h[0]in MENU?h[0]:'station',pg=h[1]||'dashboard';
+ if(!R.sec.includes(sec)){location.hash='#/home';return}
+ if(R.pg&&sec==='station'&&!R.pg.includes(pg)){location.hash='#/station/dashboard';return}
+ const body=(()=>{if(sec==='mkt'&&pg==='dashboard')return mktDash();
+  if(pg==='dashboard')return sec==='tech'?techDash():dashStation();
+  if(pg==='balances')return balances();if(pg==='oneprint')return oneprint();if(pg==='cold')return cold();if(pg==='shipping')return shipping();if(pg==='review')return review();if(pg==='reports')return reports(sec);if(pg==='settings')return settings();
+  if(E[pg])return crud(pg);return'<div class="empty">الصفحة غير موجودة</div>'})();
+ $('#app').innerHTML=hdr(sec)+`<div class="wrap"><aside>${MENU[sec].filter(([k])=>k==='h'||!R.pg||sec!=='station'||R.pg.includes(k)).map(([k,l])=>k==='h'?`<h4>${l}</h4>`:`<a href="#/${sec}/${k}" class="${k===pg?'on':''}">${l}</a>`).join('')}</aside><main>${body}</main></div>`;bind(sec,pg)}
+function hdr(sec){const R=ROLES[role()];return`<header><b>فايد</b><nav><a href="#/home" class="${sec==='home'?'on':''}">الرئيسية</a>${Object.keys(SEC).filter(k=>R.sec.includes(k)).map(k=>`<a href="#/${k}/dashboard" class="${k===sec?'on':''}">${SEC[k]}</a>`).join('')}</nav><select id="rolesel" style="width:auto;max-width:150px">${Object.keys(ROLES).map(r=>`<option ${r===role()?'selected':''}>${r}</option>`).join('')}</select><span class="chip">موسم ${S.settings.season}</span><span class="chip">توقيت القاهرة</span></header>`}
+function renderHome(){$('#app').innerHTML=hdr('home')+`<div class="wrap"><main>${home()}</main></div>`;bind('home','home')}
+function bind(sec,pg){const rs=$('#rolesel');if(rs)rs.onchange=()=>{localStorage.setItem('fayed.role',rs.value);location.hash='#/home';route()};const re=()=>route();
+ document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>openForm(b.dataset.new,null,re));
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.edit.split(':');openForm(k,i,re)});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('حذف السجل نهائيًا؟'))return;const[k,i]=b.dataset.del.split(':');S[k]=S[k].filter(r=>r.id!==i);save();re()});
+ document.querySelectorAll('[data-csv]').forEach(b=>b.onclick=()=>{const e=E[b.dataset.csv];const rows=S[b.dataset.csv].map(r=>calcAll(e,r));const csv='\ufeff'+[e.cols.map(c=>e.L[c]),...rows.map(r=>e.cols.map(c=>r[c]??''))].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=b.dataset.csv+'.csv';a.click()});
+ const s=$('#srch');if(s)s.onkeydown=ev=>{if(ev.key==='Enter')location.hash=`#/${sec}/${pg}?q=${encodeURIComponent(s.value)}`};
+ const rd=$('#rd');if(rd)rd.onchange=()=>{window._rd=rd.value;re()};const opt=$('#optest');if(opt)opt.onclick=()=>{$('#opmsg').textContent=' غير متصل: هذا عرض تجريبي ولا يوجد ربط حقيقي.'};
+ const cf=$('#cropf');if(cf)cf.onchange=()=>{window._crop=cf.value;re()};
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.tab.split(':');window._tab=window._tab||{};window._tab[k]=v;re()});
+ document.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{window._tcrop=b.dataset.tc;re()});
+ document.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>{const st=['استلام المنتج','تبريد سريع','نقل للتخزين','جاهز للشحن','خرج'];const p=S.pallets.find(x=>x.id===b.dataset.adv);p.status=st[st.indexOf(p.status)+1];save();re()});
+ document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const[i,v]=b.dataset.rv.split(':');S.actuals.find(x=>x.id===i).status=v;save();re()});
+ const mk=$('#mkship');if(mk)mk.onclick=()=>{const ids=[...document.querySelectorAll('.shp:checked')].map(x=>x.value);if(!ids.length)return alert('اختر باليت واحد على الأقل');ids.forEach(i=>S.pallets.find(p=>p.id===i).status='محجوز للشحن');S.shipments.push({id:uid(),no:'SH-'+String(S.shipments.length+1).padStart(3,'0'),date:today(),truck:$('#shipTo').value,pallets:ids,status:'محجوزة'});save();re()};
+ document.querySelectorAll('[data-exit]').forEach(b=>b.onclick=()=>{if(!confirm('تأكيد خروج الشحنة؟ هيتخصم من الرصيد.'))return;const sh=S.shipments.find(x=>x.id===b.dataset.exit);sh.status='خرجت';sh.pallets.forEach(i=>S.pallets.find(p=>p.id===i).status='خرج');save();re()});
+ document.querySelectorAll('[data-s]').forEach(i=>i.onchange=()=>{S.settings[i.dataset.s]=i.type==='number'?num(i.value):i.value;save();re()});
+ document.querySelectorAll('[data-addv]').forEach(b=>b.onclick=()=>{const v=prompt('اسم الصنف');if(v){S.varieties[b.dataset.addv].push(v);save();re()}});
+ const dm=$('#demo');if(dm)dm.onclick=()=>{if(confirm('هيستبدل البيانات الحالية ببيانات تجريبية. متابعة؟')){seed();re()}};
+ const wp=$('#wipe');if(wp)wp.onclick=()=>{if(confirm('مسح كل البيانات؟')){S=JSON.parse(JSON.stringify(DEF));save();re()}}}
+// pallets "reserved" status handled: treat as ready-stage visually
+addEventListener('hashchange',route);
+if(!localStorage.getItem('fayed.v1')&&!location.search.includes('empty')){seed()}
+route();
+</script></body></html>
