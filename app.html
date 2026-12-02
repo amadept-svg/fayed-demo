@@ -226,7 +226,7 @@ function openForm(key,id,done){const e=E[key];let rec=id?S[key].find(r=>r.id===i
   ${key==='pallets'&&cur===0&&!id?`<label style="margin-top:10px"><input type="checkbox" id="multi" style="width:auto"> تسجيل مجموعة باليتات لنفس الأوردر</label><div id="mn" style="display:none;margin-top:6px"><label>عدد الباليتات</label><input id="mcount" type="number" min="2" value="2"></div>`:''}
   <div class="tools" style="margin-top:14px"><button class="btn s" id="cx">إلغاء</button><span style="flex:1"></span>
   ${cur>0?'<button class="btn s" id="pv">السابق</button>':''}
-  ${steps.length&&cur<steps.length-1?'<button class="btn" id="nx">التالي</button>':(id?'':'<button class="btn s" id="sv2">حفظ وإضافة آخر</button> ')+'<button class="btn" id="sv">حفظ</button>'}</div></div>`;
+  ${steps.length&&cur<steps.length-1?'<button class="btn s sm" id="nx">التالي</button>':(id?'':'<button class="btn s" id="sv2">حفظ وإضافة آخر</button> ')+'<button class="btn s sm" id="sv">حفظ</button>'}</div></div>`;
   ov.querySelectorAll('[data-k]').forEach(el=>{el.oninput=el.onchange=()=>{if(el.readOnly)return;st[el.dataset.k]=el.value;const prevF=document.activeElement;st=calcAll(e,st);
     ov.querySelectorAll('input[readonly]').forEach(r=>{const f=e.byk[r.dataset.k];r.value=f.text?st[f.k]:fmt(st[f.k])});
     if(el.tagName==='SELECT'&&(el.dataset.k==='orderNo'))paint()}});
@@ -295,7 +295,7 @@ function shipping(){const ready=S.pallets.filter(p=>p.status==='جاهز للش�
  const ok=p=>{const q=S.qc.filter(x=>x.palletNo===p.palletNo).slice(-1)[0];return q&&q.decision==='معتمد'};
  return`<h2>الباكنج ليست والشحن</h2><div class="alert i">لا يخرج باليت إلا بعد اعتماد الفحص. الشحنة تحجز أولًا، وبعدها تأكيد الخروج بيخصم من الرصيد.</div>
  <div class="card"><h3 style="margin-top:0">باليتات جاهزة للشحن</h3>${ready.length?ready.map(p=>`<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" style="width:auto" class="shp" value="${p.id}" ${ok(p)?'':'disabled'}> ${esc(p.palletNo)} - ${esc(calcAll(E.pallets,p).customer)} - ${fmt(calcAll(E.pallets,p).net)} كجم ${ok(p)?'':'<span class="badge b-no">غير معتمد</span>'}</label>`).join(''):'<div class="empty">لا يوجد</div>'}
- <div class="tools" style="margin-top:10px"><input id="shipTo" placeholder="رقم السيارة / الحاوية" style="max-width:240px"><button class="btn" id="mkship">حجز شحنة</button></div></div>
+ <div class="tools" style="margin-top:10px"><input id="shipTo" placeholder="رقم السيارة / الحاوية" style="max-width:240px"><button class="btn s sm" id="mkship">حجز شحنة</button></div></div>
  <h3>الشحنات</h3>${S.shipments.length?`<div class="tw"><table><tr><th>الرقم</th><th>التاريخ</th><th>السيارة</th><th>الباليتات</th><th>الحالة</th><th></th></tr>${S.shipments.map(s=>`<tr><td>${s.no}</td><td class="num">${fdate(s.date)}</td><td>${esc(s.truck)}</td><td>${s.pallets.length}</td><td><span class="badge ${s.status==='خرجت'?'b-ok':'b-w'}">${s.status}</span></td><td>${s.status==='محجوزة'?`<button class="btn sm" data-exit="${s.id}">تأكيد الخروج</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد شحنات</div>'}`}
 function review(){const A=S.actuals;return`<h2>مراجعة واعتماد التنفيذ</h2>${A.length?table(E.actuals.cols,A.map(r=>calcAll(E.actuals,r)),E.actuals.L,r=>r.status==='بانتظار المراجعة'?`<button class="btn sm" data-rv="${r.id}:معتمد">اعتماد</button> <button class="btn d" data-rv="${r.id}:مرفوض">رفض</button>`:''):'<div class="empty">لا يوجد تنفيذ للمراجعة</div>'}`}
 function techDash(){const f=window._tcrop||'';const fl=a=>f?a.filter(r=>r.crop===f):a;
@@ -388,6 +388,62 @@ addEventListener('hashchange',()=>{if(window.PROFILE)route()});
 <div id="lerr" style="color:#b3261e;min-height:20px;font-size:13px"></div>
 <button style="width:100%;padding:12px;border:0;border-radius:12px;background:#008747;color:#fff;font-weight:700;cursor:pointer">دخول</button></form></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const DEPTS={marketing:'التسويق',production:'الإنتاج',accounts:'الحسابات',station:'محطة الفرز والتعبئة',hr:'الموارد البشرية',purchasing:'المشتريات',quality:'الجودة',cold:'الثلاجة',maintenance:'الصيانة',followup:'المتابعة والتحليل',technical:'المكتب الفني'};
+const DEPT_ENTS={station:['receipts','sorts','pallets','insp','qc','rates','workers','materials','moves','shipments','orders','_meta'],quality:['insp','qc','_meta'],cold:['pallets','shipments','_meta'],technical:['plans','weekly','tworders','actuals','_meta'],production:['plans','weekly','tworders','actuals','_meta'],followup:['receipts','sorts','pallets','insp','qc','plans','weekly','tworders','actuals','_meta'],marketing:['customers','offers','orders','weekly','_meta'],accounts:['customers','offers','_meta'],purchasing:['materials','moves','_meta'],maintenance:['_meta'],hr:['workers','_meta']};
+const TEMPLATES={'مدير المحطة':['station','quality','cold'],'مسؤول أوامر الشغل':['station'],'استلام خام':['station'],'مهندس جودة وشهادات':['station','quality'],'مسؤول تعبئة':['station'],'ثلاجة وردية نهارية':['cold'],'ثلاجة وردية ليلية':['cold'],'مسؤول مستندات الشحن':['station'],'مهندس مكتب فني':['technical'],'مهندس تنفيذ فعلي':['production','technical'],'متابعة وتحليل':['followup'],'محاسب':['accounts'],'موارد بشرية':['hr'],'مشتريات':['purchasing'],'مهندس صيانة':['maintenance'],'مسؤول تسويق':['marketing']};
+const WSCOPES={usual:'صلاحيات القسم المعتادة',cold:'وردية الثلاجة',ship:'مستندات الشحن دون تأكيد الخروج',plan:'تخطيط أوامر الشغل دون تعبئة فعلية',field:'تنفيذ ميداني دون تعديل الخطط'};
+const ATYPES={regular:'حساب عادي',admin:'مدير (كل الصلاحيات)',admin_except:'كل الصلاحيات عدا المحدد'};
+const ACTS={view:'عرض',create:'إضافة',edit:'تعديل',delete:'حذف'};
+const canAcc=()=>window.PROFILE&&(window.PROFILE.account_type==='admin'||window.PROFILE.can_manage_accounts);
+function deptPerms(ds){const o={};ds.forEach(d=>(DEPT_ENTS[d]||[]).forEach(e=>{o[e]={view:'allow',create:'allow',edit:'allow'}}));return o}
+const _route0=route;route=function(){if((location.hash||'').startsWith('#/accounts')){if(!canAcc()){location.hash='#/home';return}return accountsPage()}return _route0()};
+const _side0=side;side=function(sec,pg){let h=_side0(sec==='accounts'?'home':sec,pg);if(canAcc())h=h.replace('<a class="home" href="#/home">الصفحة الرئيسية</a>','<a class="home" href="#/home">الصفحة الرئيسية</a><a href="#/accounts" class="'+(sec==='accounts'?'on':'')+'" style="display:block">إدارة الحسابات</a>');return h};
+const _hdr0=hdr;hdr=function(sec){return _hdr0(sec==='accounts'?'home':sec).replace('الرئيسية</b>','الرئيسية'+(sec==='accounts'?' / إدارة الحسابات':'')+'</b>')};
+async function accountsPage(){$('#app').innerHTML=shell('accounts','accounts','<div class="empty">جار التحميل...</div>');
+ const{data,error}=await SB.from('profiles').select('*').order('created_at');if(error){$('#app').innerHTML=shell('accounts','accounts','<div class="alert">'+esc(error.message)+'</div>');return}
+ const cnt=p=>{const n=Object.keys(p.perms||{}).filter(k=>k!=='_dept').length;return p.account_type==='admin'?'كل الصلاحيات':(n?n+' استثناء':'حسب الأقسام')};
+ const rows=data.map(p=>`<tr><td>${esc(p.full_name)}</td><td dir="ltr">${esc(p.username)}</td><td>${ATYPES[p.account_type]}</td><td>${esc(p.job_title||'—')}</td><td>${p.status==='active'?'مفعل':'موقوف'}</td><td>${p.can_manage_accounts?'نعم':'لا'}</td><td>${p.date_rule==='today'?'اليوم فقط':'أي تاريخ'}</td><td>${(p.departments||[]).map(d=>DEPTS[d]).filter(Boolean).join('، ')||'—'}</td><td>${cnt(p)}</td><td>${p.username==='fata1'?'<small>حساب أساسي محمي</small>':`<button class="btn s sm" data-ae="${p.id}">تعديل</button> <button class="btn s sm" data-at="${p.id}">${p.status==='active'?'إيقاف':'تفعيل'}</button> <button class="btn s sm" data-ad="${p.id}">حذف</button>`}</td></tr>`).join('');
+ window._accs=data;
+ $('#app').innerHTML=shell('accounts','accounts',`<h2>إدارة الحسابات</h2><div class="alert i">الحسابات والصلاحيات محفوظة في قاعدة البيانات ومطبقة على كل جهاز. لا يمكن عرض كلمات المرور.</div><div style="margin:10px 0"><button class="btn" id="accnew">+ حساب جديد</button></div><div class="card" style="overflow:auto"><table><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>النوع</th><th>الوظيفة</th><th>الحالة</th><th>إدارة الحسابات</th><th>التواريخ</th><th>الأقسام</th><th>الصلاحيات</th><th>إجراءات</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+ $('#accnew').onclick=()=>accForm(null);
+ document.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>accForm(window._accs.find(x=>x.id===b.dataset.ae)));
+ document.querySelectorAll('[data-at]').forEach(b=>b.onclick=async()=>{const p=window._accs.find(x=>x.id===b.dataset.at);const{error}=await SB.from('profiles').update({status:p.status==='active'?'disabled':'active'}).eq('id',p.id);if(error)alert(error.message);accountsPage()});
+ document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=async()=>{if(!confirm('حذف الحساب نهائيًا؟'))return;const{error}=await SB.from('profiles').delete().eq('id',b.dataset.ad);if(error)alert(error.message);accountsPage()})}
+function accForm(p){const ov=document.createElement('div');ov.className='ov';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px';
+ const ents=Object.keys(E);const pm=(p&&p.perms)||{};const ds=(p&&p.departments)||[];
+ const sel=(id,opts,v)=>`<select id="${id}">${Object.entries(opts).map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('')}</select>`;
+ const permRows=ents.map(k=>`<tr><td>${E[k].title}</td>${Object.keys(ACTS).map(a=>`<td><select data-pe="${k}:${a}"><option value="">حسب القسم</option><option value="allow" ${pm[k]&&pm[k][a]==='allow'?'selected':''}>مسموح</option><option value="deny" ${pm[k]&&pm[k][a]==='deny'?'selected':''}>ممنوع</option></select></td>`).join('')}</tr>`).join('');
+ ov.innerHTML=`<div class="modal" style="width:min(900px,100%)"><h3 style="margin-top:0">${p?'تعديل حساب':'حساب جديد'}</h3>
+ <div class="card"><b>بيانات الحساب</b><div class="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+ <label>الاسم الكامل<input id="af_n" value="${esc(p?p.full_name:'')}"></label>
+ <label>اسم المستخدم (إنجليزي)<input id="af_u" dir="ltr" value="${esc(p?p.username:'')}" ${p?'disabled':''}></label>
+ ${p?'':'<label>كلمة المرور (6 أحرف على الأقل)<input id="af_p" type="password" dir="ltr" autocomplete="new-password"></label>'}
+ <label>نوع الحساب${sel('af_t',ATYPES,p?p.account_type:'regular')}</label>
+ <label>الحالة${sel('af_s',{active:'مفعل',disabled:'موقوف'},p?p.status:'active')}</label>
+ <label>الوظيفة<input id="af_j" value="${esc(p?p.job_title||'':'')}"></label>
+ <label>شاشة البداية${sel('af_st',{auto:'تلقائي',home:'الصفحة الرئيسية'},p?p.start_screen:'auto')}</label>
+ <label>نطاق العمل${sel('af_w',WSCOPES,p?p.work_scope:'usual')}</label>
+ <label>صلاحيات التواريخ${sel('af_d',{today:'اليوم فقط (ممنوع تعديل الأيام السابقة)',any:'أي تاريخ (مسموح تعديل الأيام السابقة)'},p?p.date_rule:'today')}</label>
+ <label><input type="checkbox" id="af_m" ${p&&p.can_manage_accounts?'checked':''}> السماح بإدارة الحسابات من الصفحة الرئيسية</label></div></div>
+ <div class="card"><b>الأقسام</b> <select id="af_tpl"><option value="">قالب وظيفة...</option>${Object.keys(TEMPLATES).map(t=>`<option>${t}</option>`).join('')}</select> <button class="btn s sm" id="af_apply" type="button">تطبيق القالب</button>
+ <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">${Object.entries(DEPTS).map(([k,l])=>`<label><input type="checkbox" class="af_dp" value="${k}" ${ds.includes(k)?'checked':''}> ${l}</label>`).join('')}</div></div>
+ <div class="card" style="overflow:auto"><b>صلاحيات السجلات</b><table><thead><tr><th>السجل</th>${Object.values(ACTS).map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${permRows}</tbody></table></div>
+ <div id="af_err" style="color:#b3261e;min-height:20px"></div>
+ <div style="display:flex;gap:8px"><button class="btn" id="af_save">حفظ وإغلاق</button><button class="btn s sm" id="af_cancel" type="button">إلغاء</button></div></div>`;
+ document.body.appendChild(ov);$('#af_cancel',ov).onclick=()=>ov.remove();
+ $('#af_apply',ov).onclick=()=>{const t=TEMPLATES[$('#af_tpl',ov).value];if(!t)return;ov.querySelectorAll('.af_dp').forEach(c=>c.checked=t.includes(c.value))};
+ $('#af_save',ov).onclick=async()=>{const err=m=>$('#af_err',ov).textContent=m;const full=$('#af_n',ov).value.trim();if(!full)return err('الاسم مطلوب');
+  const departments=[...ov.querySelectorAll('.af_dp:checked')].map(c=>c.value);const perms=deptPerms(departments);const own={};ov.querySelectorAll('[data-pe]').forEach(s=>{if(s.value){const[k,a]=s.dataset.pe.split(':');(own[k]=own[k]||{})[a]=s.value}});
+  const pf={full_name:full,account_type:$('#af_t',ov).value,status:$('#af_s',ov).value,job_title:$('#af_j',ov).value.trim(),start_screen:$('#af_st',ov).value,work_scope:$('#af_w',ov).value,date_rule:$('#af_d',ov).value,can_manage_accounts:$('#af_m',ov).checked,departments,perms:{...own,_dept:perms}};
+  $('#af_save',ov).disabled=true;
+  if(p){const{error}=await SB.from('profiles').update(pf).eq('id',p.id);if(error){$('#af_save',ov).disabled=false;return err(error.message)}}
+  else{const u=$('#af_u',ov).value.trim().toLowerCase(),pw=$('#af_p',ov).value;if(!/^[a-z0-9_]{3,30}$/.test(u)){$('#af_save',ov).disabled=false;return err('اسم المستخدم: حروف إنجليزية وأرقام و _ فقط (3 إلى 30)')}if(pw.length<6){$('#af_save',ov).disabled=false;return err('كلمة المرور قصيرة')}
+   const SB2=supabase.createClient('https://yhzwfssmsynjzxoxwzyw.supabase.co','sb_publishable_8S62EDJl2p8gWwgGu9kSSw_A9eQHiTF',{auth:{persistSession:false,autoRefreshToken:false,storageKey:'sb2tmp'}});
+   const{data,error}=await SB2.auth.signUp({email:u+'@fayed.app',password:pw});if(error||!data.user||!(data.user.identities||[]).length){$('#af_save',ov).disabled=false;return err(error?error.message:'اسم المستخدم مستخدم من قبل')}
+   const{error:e2}=await SB.from('profiles').insert({id:data.user.id,username:u,...pf});if(e2){$('#af_save',ov).disabled=false;return err(e2.message)}}
+  ov.remove();accountsPage()}}
+</script>
 <script>
 const SB=supabase.createClient('https://yhzwfssmsynjzxoxwzyw.supabase.co','sb_publishable_8S62EDJl2p8gWwgGu9kSSw_A9eQHiTF');
 const ENTS=Object.keys(DEF).filter(k=>Array.isArray(DEF[k]));let SNAP={},SAVING=false,DIRTY=false;
