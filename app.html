@@ -85,7 +85,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 
 const CROPS=['عنب','خوخ','نكتارين','بلوبيري'];
 const DEF={settings:{season:'2026-2027',start:'2026-10-01',end:'2027-09-30',crateTare:1.5,cartonTare:0,coldTemp:0},
- customers:[],offers:[],receipts:[],sorts:[],insp:[],rates:[],workers:[],materials:[],moves:[],weekly:[],sorts_:0,pallets:[],qc:[],orders:[],shipments:[],plans:[],tworders:[],actuals:[],varieties:{عنب:['سكري','كريمسون'],خوخ:['خوخ مبكر'],نكتارين:['نكتارين أبيض'],بلوبيري:['بلوبيري']}};
+ customers:[],offers:[],defects:[],receipts:[],sorts:[],insp:[],rates:[],workers:[],materials:[],moves:[],weekly:[],sorts_:0,pallets:[],qc:[],orders:[],shipments:[],plans:[],tworders:[],actuals:[],varieties:{عنب:['سكري','كريمسون'],خوخ:['خوخ مبكر'],نكتارين:['نكتارين أبيض'],بلوبيري:['بلوبيري']}};
 let S=JSON.parse(JSON.stringify(DEF));
 const save=()=>syncSave();
 const vopts=()=>[...new Set(Object.values(S.varieties).flat())];
@@ -95,6 +95,7 @@ const palletNos=()=>S.pallets.map(p=>p.palletNo);
 const E={
 customers:{title:'العملاء',item:'عميل',cols:['name','country','contact','phone'],fields:[{k:'name',l:'اسم العميل',t:'text',req:1},{k:'country',l:'الدولة',t:'text',req:1},{k:'contact',l:'مسؤول التواصل',t:'text'},{k:'phone',l:'الهاتف',t:'text'}],L:{name:'العميل',country:'الدولة',contact:'التواصل',phone:'الهاتف'}},
 offers:{title:'عروض الأسعار',item:'عرض سعر',cols:['date','customer','crop','kg','price','total','valid','status'],fields:[{k:'date',l:'التاريخ',t:'date',req:1},{k:'customer',l:'العميل',t:'text',dl:()=>S.customers.map(c=>c.name),req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'kg',l:'الكمية (كجم)',t:'number',req:1},{k:'price',l:'السعر (جنيه/كجم)',t:'number',req:1},{k:'total',l:'الإجمالي (جنيه)',t:'calc',f:r=>num(r.kg)*num(r.price)},{k:'valid',l:'صالح حتى',t:'date'},{k:'status',l:'الحالة',t:'select',o:()=>['مسودة','مرسل','مقبول','مرفوض'],req:1}],L:{date:'التاريخ',customer:'العميل',crop:'المحصول',kg:'الكمية كجم',price:'السعر',total:'الإجمالي',valid:'صالح حتى',status:'الحالة'}},
+defects:{title:'قائمة العيوب',item:'عيب',cols:['name','category'],fields:[{k:'name',l:'اسم العيب',t:'text',req:1},{k:'category',l:'التصنيف',t:'select',o:()=>['minor','major'],req:1}],L:{name:'العيب',category:'التصنيف (minor صغير / major عظيم)'}},
 receipts:{title:'استلام الخام',item:'استلام',dlg:'استلام الخام — بيان الميزان',cols:['date','yard','trailer','crop','variety','gross','tare','crates','net'],fields:[
  {k:'date',l:'تاريخ الاستلام',t:'date',req:1,step:'التاريخ والوقت'},{k:'recvTime',l:'وقت استلام الخام',t:'time'},{k:'harvTime',l:'وقت الحصاد',t:'time'},
  {k:'yard',l:'رقم الحوشة',t:'text',req:1,step:'بيانات التسجيل'},{k:'trailer',l:'رقم المقطورة',t:'text'},{k:'engineer',l:'مهندس الجمع',t:'text'},
@@ -116,18 +117,18 @@ pallets:{title:'التعبئة والباليتات',item:'باليت',cols:['da
  {k:'date',l:'التاريخ',t:'date',req:1,step:'الأوردر والباليت'},{k:'orderNo',l:'أوردر العميل',t:'select',o:()=>S.orders.map(o=>o.no),req:1},
  {k:'customer',l:'العميل',t:'calc',f:r=>(S.orders.find(o=>o.no==r.orderNo)||{}).customer||'',text:1},
  {k:'palletNo',l:'رقم الباليت',t:'text',req:1},{k:'palletType',l:'نوع الباليت',t:'select',o:()=>['أوروبي','محلي']},
- {k:'spec',l:'مقاس/مواصفات الكرتون',t:'text',req:1,step:'الصنف والتعبئة'},{k:'method',l:'طريقة التعبئة',t:'select',o:()=>['كرتون مفتوح','كرتون مغلق','كلامشيل','بلاستيك'],req:1},
+ {k:'spec',l:'مقاس/مواصفات الكرتون',t:'text',req:1,step:'مواصفات التعبئة والأصناف'},{k:'method',l:'طريقة التعبئة',t:'select',o:()=>['كرتون مفتوح','كرتون مغلق','كلامشيل','بلاستيك'],req:1},
  {k:'crop',l:'المحصول',t:'calc',text:1,f:r=>(S.orders.find(o=>o.no==r.orderNo)||{}).crop||''},
  {k:'v1',l:'الصنف الأول',t:'select',o:vopts,req:1},{k:'v2',l:'الصنف الثاني (اختياري)',t:'select',o:()=>['',...vopts()]},
  {k:'mix1',l:'نسبة الصنف الأول %',t:'number',def:100},
  {k:'mix',l:'الصنف/الخليط',t:'calc',text:1,f:r=>r.v2?r.v1+' + '+r.v2:(r.v1||'')},
- {k:'cartons',l:'عدد الكراتين',t:'number',req:1,step:'الأوزان والبخر'},{k:'cnet',l:'صافي وزن الكرتونة (كجم)',t:'number',req:1},
+ {k:'cartons',l:'عدد الكراتين',t:'number',req:1,step:'الأعداد والأوزان والبخر'},{k:'cnet',l:'صافي وزن الكرتونة (كجم)',t:'number',req:1},
  {k:'net',l:'صافي وزن الباليت (كجم)',t:'calc',f:r=>num(r.cartons)*num(r.cnet)},
  {k:'w1',l:'وزن الصنف الأول (كجم)',t:'calc',f:r=>num(r.cartons)*num(r.cnet)*(r.v2?num(r.mix1||100)/100:1)},
  {k:'w2',l:'وزن الصنف الثاني (كجم)',t:'calc',f:r=>r.v2?num(r.cartons)*num(r.cnet)*(1-num(r.mix1||100)/100):0},
  {k:'evapC',l:'بخر الكرتونة (جم)',t:'number',req:1},
  {k:'evap',l:'إجمالي البخر (كجم)',t:'calc',f:r=>num(r.cartons)*num(r.evapC)/1000},
- {k:'grade',l:'الدرجة',t:'select',o:()=>['ممتاز','أولى','ثانية'],req:1,step:'التشغيل والاعتماد'},{k:'line',l:'رقم السير',t:'text',req:1},{k:'sup',l:'المهندس المشرف',t:'text',req:1},{k:'done',l:'وقت إكمال الباليت',t:'time'}],
+ {k:'grade',l:'الدرجة',t:'select',o:()=>['ممتاز','أولى','ثانية'],req:1,step:'الإشراف وبيانات التصدير'},{k:'line',l:'رقم السير',t:'text',req:1},{k:'sup',l:'المهندس المشرف',t:'text',req:1},{k:'done',l:'وقت إكمال الباليت',t:'time'}],
  extra:r=>({status:r.status||'استلام المنتج'}),
  L:{date:'التاريخ',palletNo:'الباليت',orderNo:'الأوردر',customer:'العميل',crop:'المحصول',v1:'الصنف',cartons:'الكراتين',net:'الصافي كجم',evap:'البخر كجم',grade:'الدرجة',status:'حالة الباليت'}},
 qc:{title:'الفحص والجودة',item:'فحص',cols:['date','palletNo','temp','brix','firm','defects','decision','inspector'],fields:[
@@ -154,13 +155,16 @@ actuals:{title:'التنفيذ الفعلي',item:'تنفيذ فعلي',cols:['d
  {k:'crop',l:'المحصول',t:'calc',text:1,f:r=>(S.tworders.find(w=>w.no==r.woNo)||{}).crop||''},{k:'field',l:'القطعة',t:'calc',text:1,f:r=>(S.tworders.find(w=>w.no==r.woNo)||{}).field||''},
  {k:'contractor',l:'المقاول',t:'text'},{k:'area',l:'المساحة (فدان)',t:'number'},{k:'laborA',l:'العمالة الفعلية (يوميات)',t:'number',req:1},{k:'hours',l:'ساعات العمل',t:'number'},{k:'qty',l:'الكمية المنفذة فعليًا',t:'number'},{k:'dayRate',l:'سعر اليومية الفعلي (جنيه)',t:'number'},{k:'cost',l:'التكلفة الفعلية (جنيه)',t:'calc',f:r=>num(r.laborA)*num(r.dayRate)},{k:'perWorker',l:'الإنتاج/عامل',t:'calc',f:r=>num(r.laborA)?Math.round(num(r.qty)/num(r.laborA)*100)/100:0},{k:'note',l:'ملاحظات',t:'textarea'}],
  extra:r=>({status:r.status||'بانتظار المراجعة'}),L:{date:'التاريخ',woNo:'الأمر',crop:'المحصول',field:'القطعة',contractor:'المقاول',area:'المساحة',laborA:'اليوميات',qty:'الكمية',perWorker:'إنتاج/عامل',dayRate:'سعر اليومية',cost:'التكلفة',hours:'الساعات',status:'الحالة'}},
-insp:{title:'الفحص والبركس',item:'فحص',tab:{k:'kind',v:['فحص الخام','سكر خام','الفحص النهائي','سكر نهائي']},cols:['sampleNo','date','kind','yard','variety','netSample','minor','major','defTotal','exportPct','brix','trailer','inspector'],fields:[
- {k:'kind',l:'نوع الفحص',t:'select',o:()=>['فحص الخام','سكر خام','الفحص النهائي','سكر نهائي'],req:1},{k:'sampleNo',l:'رقم العينة',t:'text',req:1},{k:'date',l:'تاريخ الفحص',t:'date',req:1},{k:'yard',l:'الحوشة',t:'text',req:1},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},{k:'engineer',l:'مهندس الحصاد',t:'text'},{k:'trailer',l:'رقم المقطورة',t:'text'},
- {k:'units',l:'برانيك/عناقيد العينة',t:'number'},{k:'netSample',l:'صافي العينة (كجم)',t:'number',req:1},{k:'minor',l:'عيوب صغرى (كجم)',t:'number'},{k:'major',l:'عيوب عظمى (كجم)',t:'number'},
- {k:'defTotal',l:'إجمالي العيوب (كجم)',t:'calc',f:r=>num(r.minor)+num(r.major)},
- {k:'exportOk',l:'الصالح للتصدير (كجم)',t:'calc',f:r=>Math.max(0,num(r.netSample)-num(r.minor)-num(r.major))},
- {k:'exportPct',l:'نسبة الصالح للتصدير %',t:'calc',f:r=>num(r.netSample)?Math.round((num(r.netSample)-num(r.minor)-num(r.major))/num(r.netSample)*1000)/10:0},
- {k:'brix',l:'السكر %',t:'number'},{k:'inspector',l:'مهندس الفحص',t:'text',req:1}],
+insp:{title:'الفحص والبركس',item:'فحص',dlg:'فحص الخام — عينة بالكيلوجرام',defects:1,tab:{k:'kind',v:['فحص الخام','سكر خام','الفحص النهائي','سكر نهائي']},cols:['sampleNo','date','kind','yard','variety','netSample','minor','major','defTotal','exportPct','brix','trailer','inspector'],fields:[
+ {k:'kind',l:'نوع الفحص',t:'select',o:()=>['فحص الخام','سكر خام','الفحص النهائي','سكر نهائي'],req:1,step:'بيانات التسجيل'},{k:'date',l:'التاريخ',t:'date',req:1},{k:'trailer',l:'المقطورة (استلامات يوم الفحص)',t:'text',dl:()=>[...new Set(S.receipts.map(x=>x.trailer).filter(Boolean))]},
+ {k:'yard',l:'الحوشة',t:'text',req:1},{k:'engineer',l:'مهندس الحصاد',t:'text',req:1},{k:'inspector',l:'مهندس فحص الخام',t:'text',req:1},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},
+ {k:'sampleNo',l:'رقم العينة',t:'text',req:1},{k:'units',l:'عدد وانيك العينة',t:'number',req:1},{k:'clusters',l:'عدد العناقيد في العينة',t:'number'},{k:'sampleG',l:'وزن العينة (جم)',t:'number',req:1},
+ {k:'brix',l:'السكر %',t:'number'},{k:'notes',l:'ملاحظات (اختياري)',t:'textarea'},
+ {k:'netSample',l:'صافي العينة (كجم)',t:'calc',f:r=>num(r.sampleG)/1000,step:'النتائج والبيانات التلقائية'},
+ {k:'minor',l:'العيوب الصغرى (كجم)',t:'calc',f:r=>(S.defects.filter(d=>d.category==='minor').reduce((t,d)=>t+num((r.dw||{})[d.id]),0))/1000},{k:'major',l:'العيوب العظمى (كجم)',t:'calc',f:r=>(S.defects.filter(d=>d.category==='major').reduce((t,d)=>t+num((r.dw||{})[d.id]),0))/1000},
+ {k:'defTotal',l:'إجمالي العيوب (كجم)',t:'calc',f:r=>((S.defects.filter(d=>d.category==='minor').reduce((t,d)=>t+num((r.dw||{})[d.id]),0))+(S.defects.filter(d=>d.category==='major').reduce((t,d)=>t+num((r.dw||{})[d.id]),0)))/1000},
+ {k:'exportOk',l:'الصالح للتصدير (كجم)',t:'calc',f:r=>Math.max(0,num(r.sampleG)-(S.defects.filter(d=>d.category==='minor').reduce((t,d)=>t+num((r.dw||{})[d.id]),0))-(S.defects.filter(d=>d.category==='major').reduce((t,d)=>t+num((r.dw||{})[d.id]),0)))/1000},
+ {k:'exportPct',l:'نسبة الصالح للتصدير %',t:'calc',f:r=>num(r.sampleG)?Math.round((num(r.sampleG)-(S.defects.filter(d=>d.category==='minor').reduce((t,d)=>t+num((r.dw||{})[d.id]),0))-(S.defects.filter(d=>d.category==='major').reduce((t,d)=>t+num((r.dw||{})[d.id]),0)))/num(r.sampleG)*1000)/10:0}],
  L:{sampleNo:'العينة',date:'التاريخ',kind:'النوع',yard:'الحوشة',variety:'الصنف',netSample:'صافي العينة',minor:'صغرى',major:'عظمى',defTotal:'العيوب',exportPct:'صالح %',brix:'السكر %',trailer:'المقطورة',inspector:'الفاحص'}},
 workers:{title:'العمال والمقاولين',item:'عامل',cols:['name','contractor'],fields:[{k:'name',l:'اسم العامل/البنت',t:'text',req:1},{k:'contractor',l:'المقاول',t:'text'}],L:{name:'الاسم',contractor:'المقاول'}},
 rates:{title:'معدلات التعبئة والمكافآت',item:'سجل معدل',cols:['date','crop','line','worker','contractor','baseDaily','actual','extra','shortfall','otPay','total'],fields:[
@@ -188,7 +192,7 @@ function calcAll(e,r){const o={...r};e.fields.forEach(f=>{if(f.t==='calc')o[f.k]
 
 /* ---------- menus ---------- */
 const LOGO="data:image/png;base64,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";
-const MENU={station:[['h','المتابعة'],['dashboard','متابعة التشغيل'],['orders','أوامر شغل المحطة'],['h','تسجيل العمليات'],['receipts','استلام الخام'],['sorts','فرزة المحطة'],['pallets','التعبئة والباليتات'],['h','بعد التعبئة'],['insp','الفحص والبركس'],['qc','جودة الباليتات'],['cold','الثلاجة'],['shipping','الباكنج ليست والشحن'],['oneprint','باليتات وباركود OnePrint'],['h','العمالة والمواد'],['rates','معدلات التعبئة والمكافآت'],['workers','العمال والمقاولين'],['materials','مخزن مواد التعبئة'],['moves','حركة المواد'],['balances','أرصدة المواد'],['h','النظام'],['reports','السجلات والتقارير'],['settings','البيانات الأساسية']],
+const MENU={station:[['h','المتابعة'],['dashboard','متابعة التشغيل'],['orders','أوامر شغل المحطة'],['h','تسجيل العمليات'],['receipts','استلام الخام'],['sorts','فرزة المحطة'],['pallets','التعبئة والباليتات'],['h','بعد التعبئة'],['insp','الفحص والبركس'],['qc','جودة الباليتات'],['cold','الثلاجة'],['shipping','الباكنج ليست والشحن'],['oneprint','باليتات وباركود OnePrint'],['h','العمالة والمواد'],['rates','معدلات التعبئة والمكافآت'],['workers','العمال والمقاولين'],['materials','مخزن مواد التعبئة'],['moves','حركة المواد'],['balances','أرصدة المواد'],['h','النظام'],['reports','السجلات والتقارير'],['defects','قائمة العيوب'],['settings','البيانات الأساسية']],
  tech:[['h','المتابعة'],['dashboard','لوحة المكتب الفني'],['h','دورة العمل'],['plans','1. موازنة وخطط التنفيذ'],['weekly','الخطة الأسبوعية'],['tworders','2. أوامر الشغل'],['actuals','3. التنفيذ الفعلي'],['review','4. المراجعة والاعتماد'],['h','التقارير'],['reports','التقارير والتكلفة']],
  mkt:[['dashboard','لوحة التسويق'],['customers','العملاء'],['offers','عروض الأسعار']]};
 const SEC={station:'محطة الفرز والتعبئة',tech:'المكتب الفني',mkt:'التسويق'};
@@ -225,6 +229,7 @@ function openForm(key,id,done){const e=E[key];let rec=id?S[key].find(r=>r.id===i
    else if(f.dl)inp=`<input data-k="${f.k}" list="dl_${f.k}" value="${esc(v)}" placeholder="اكتب للبحث"><datalist id="dl_${f.k}">${f.dl().map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`;
    else inp=`<input data-k="${f.k}" type="${f.t==='number'?'number':f.t}" ${f.t==='number'?'step="any" min="0" inputmode="decimal"':''} value="${esc(v)}">`;
    return`<div><label>${f.l}${f.req?' <i>*</i>':''}</label>${inp}</div>`}).join('')}</div>
+  ${e.defects?defBlock(st):''}
   <div id="err"></div>
   ${key==='pallets'&&cur===0&&!id?`<label style="margin-top:10px"><input type="checkbox" id="multi" style="width:auto"> تسجيل مجموعة باليتات لنفس الأوردر</label><div id="mn" style="display:none;margin-top:6px"><label>عدد الباليتات</label><input id="mcount" type="number" min="2" value="2"></div>`:''}
   <div class="tools" style="margin-top:14px"><button class="btn dk" id="sv">حفظ وإغلاق</button>${id?'':'<button class="btn s" id="sv2">حفظ وتسجيل جديد</button>'}<button class="btn s" id="cx">${id?'إلغاء التعديل':'إلغاء'}</button><span style="flex:1"></span>
@@ -234,6 +239,7 @@ function openForm(key,id,done){const e=E[key];let rec=id?S[key].find(r=>r.id===i
   ov.querySelectorAll('[data-k]').forEach(el=>{el.oninput=el.onchange=()=>{if(el.readOnly)return;st[el.dataset.k]=el.value;const prevF=document.activeElement;st=calcAll(e,st);
     ov.querySelectorAll('input[readonly]').forEach(r=>{const f=e.byk[r.dataset.k];r.value=f.text?st[f.k]:fmt(st[f.k])});
     if(el.tagName==='SELECT'&&(el.dataset.k==='orderNo'))paint()}});
+  ov.querySelectorAll('[data-dw]').forEach(el=>el.oninput=()=>{st.dw=st.dw||{};st.dw[el.dataset.dw]=el.value;st=calcAll(e,st);ov.querySelectorAll('input[readonly]').forEach(r=>{const f=e.byk[r.dataset.k];if(f)r.value=f.text?st[f.k]:fmt(st[f.k])});ov.querySelectorAll('[data-dp]').forEach(sp=>{const g=num(st.sampleG);sp.textContent=g?fmt(num((st.dw||{})[sp.dataset.dp])/g*100)+' %':'—'})});
   const m=$('#multi',ov);if(m)m.onchange=()=>$('#mn',ov).style.display=m.checked?'block':'none';
   $('#cx',ov).onclick=()=>ov.remove();
   if($('#pv',ov))$('#pv',ov).onclick=()=>{cur--;paint()};
@@ -253,6 +259,8 @@ function openForm(key,id,done){const e=E[key];let rec=id?S[key].find(r=>r.id===i
    if(key==='pallets'&&!id)consume(base.cartons,base.palletNo);save();ov.remove();done();if(again.v)openForm(key,null,done)}}
  paint()}
 
+function defBlock(st){const cat={minor:'العيوب الصغرى',major:'العيوب العظمى'};if(!S.defects.length)return'<div class="alert i" style="margin-top:12px">قائمة العيوب فارغة. أضفها من «قائمة العيوب» في قسم النظام لتظهر هنا.</div>';
+ return Object.entries(cat).map(([c,l])=>`<div class="card" style="margin-top:12px;background:#f7faf3"><h4 style="margin:0 0 8px">${l} (وزن بالجرام ونسبتها من العينة)</h4><div class="grid">${S.defects.filter(d=>d.category===c).map(d=>`<div><label>${esc(d.name)} — الوزن (جم) <span data-dp="${d.id}" style="color:var(--g)"></span></label><input type="number" min="0" step="any" data-dw="${d.id}" value="${esc((st.dw||{})[d.id]??'')}"></div>`).join('')}</div></div>`).join('')}
 function validate(key,r){
  if(key==='receipts'){if(num(r.gross)<=num(r.tare))return'الوزن الإجمالي لازم يكون أكبر من وزن المقطورة الفارغة.';if(num(r.net)<=0)return'صافي الخام صفر أو سالب. راجع الأوزان.'}
  if(key==='sorts'&&num(r.net)<=0)return'صافي الفرزة صفر أو سالب. راجع الأوزان.';
