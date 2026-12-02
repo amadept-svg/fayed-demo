@@ -105,11 +105,11 @@ receipts:{title:'استلام الخام',item:'استلام',dlg:'استلام 
  {k:'crateW',l:'وزن وانيك الخام الفارغة (كجم)',t:'calc',f:r=>num(r.crates)*S.settings.crateTare},
  {k:'net',l:'صافي الخام (كجم)',t:'calc',f:r=>Math.max(0,num(r.gross)-num(r.tare)-num(r.crates)*S.settings.crateTare-num(r.gsw))}],
  L:{date:'التاريخ',yard:'الحوشة',trailer:'المقطورة',crop:'المحصول',variety:'الصنف',gross:'الإجمالي',tare:'فارغة',crates:'البرانيك',net:'صافي الخام'}},
-sorts:{title:'فرزة المحطة',item:'فرزة',cols:['date','crop','variety','sortType','crates','gross','net'],fields:[
- {k:'date',l:'التاريخ',t:'date',req:1},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},
- {k:'sortType',l:'نوع الفرزة',t:'select',o:()=>['تصدير','سوق محلي','تصنيع','هالك'],req:1},{k:'crates',l:'عدد برانيك الفرزة',t:'number',req:1},
- {k:'gross',l:'إجمالي وزن الفرزة شامل البرانيك (كجم)',t:'number',req:1},
- {k:'crateW',l:'وزن البرانيك الفارغة (كجم)',t:'calc',f:r=>num(r.crates)*S.settings.crateTare},
+sorts:{title:'فرزة المحطة',item:'فرزة',dlg:'تسجيل فرزة المحطة',cols:['date','crop','variety','sortType','crates','gross','net'],fields:[
+ {k:'date',l:'التاريخ',t:'date',req:1,step:'بيانات التسجيل'},{k:'crop',l:'المحصول',t:'select',o:()=>CROPS,req:1},{k:'variety',l:'الصنف',t:'select',o:vopts,req:1},
+ {k:'sortType',l:'نوع الفرزة',t:'select',o:()=>['تصدير','سوق محلي','تصنيع','هالك'],req:1},{k:'crates',l:'عدد وانيك الفرزة',t:'number',req:1},
+ {k:'gross',l:'إجمالي وزن الفرزة شامل الوانيك (كجم)',t:'number',req:1},
+ {k:'crateW',l:'وزن الوانيك الفارغة (كجم)',t:'calc',f:r=>num(r.crates)*S.settings.crateTare,step:'النتائج والبيانات التلقائية'},
  {k:'net',l:'صافي وزن الفرزة (كجم)',t:'calc',f:r=>Math.max(0,num(r.gross)-num(r.crates)*S.settings.crateTare)}],
  L:{date:'التاريخ',crop:'المحصول',variety:'الصنف',sortType:'النوع',crates:'البرانيك',gross:'الإجمالي',net:'الصافي'}},
 pallets:{title:'التعبئة والباليتات',item:'باليت',cols:['date','palletNo','orderNo','customer','crop','v1','cartons','net','evap','grade','status'],wide:1,fields:[
@@ -266,8 +266,14 @@ function validate(key,r){
 function crud(key,extraCols){const e=E[key];let q=location.hash.includes('q=')?decodeURIComponent(location.hash.split('q=')[1]):'';
  window._tab=window._tab||{};const tb=e.tab;const tv=tb?(window._tab[key]||''):'';
  const rows=S[key].filter(r=>(!tb||!tv||r[tb.k]===tv)&&(!q||JSON.stringify(r).includes(q))).slice().reverse();
- return`<h2>${e.title}</h2>${tb?`<div class="tools"><button class="btn ${tv?'s':''}" data-tab="${key}:">الكل</button>${tb.v.map(v=>`<button class="btn ${tv===v?'':'s'}" data-tab="${key}:${v}">${v}</button>`).join('')}</div>`:''}<div class="tools"><button class="btn" data-new="${key}">+ ${e.item} جديد</button><input id="srch" placeholder="بحث..." style="max-width:220px" value="${esc(q)}"><button class="btn s" data-csv="${key}">تصدير Excel (CSV)</button><button class="btn s" onclick="print()">طباعة</button></div>
- ${table(e.cols,rows.map(r=>({...calcAll(e,r)})),e.L,r=>`<button class="btn s sm" data-edit="${key}:${r.id}">تعديل</button> ${ROLES[role()].del?`<button class="btn d" data-del="${key}:${r.id}">حذف</button>`:''}`)}<p style="color:var(--mut)">${rows.length} سجل</p>`}
+ const df=window._df||'season',dr=window._dr||['',''];const T=today();const wk=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(Date.now()-6*864e5));
+ const inF=r=>{if(!r.date)return true;if(df==='day')return r.date===T;if(df==='week')return r.date>=wk&&r.date<=T;if(df==='custom')return(!dr[0]||r.date>=dr[0])&&(!dr[1]||r.date<=dr[1]);return r.date>=S.settings.start&&r.date<=S.settings.end};
+ const rows2=rows.filter(inF);const sec=(location.hash.split('/')[1]||'');
+ const TABS=[['dashboard','لوحة المتابعة'],['receipts','استلام الخام'],['insp','الفحص والجودة'],['sorts','فرزة المحطة'],['pallets','التعبئة والباليتات'],['cold','الثلاجة'],['shipping','الشحن']];
+ const pills=[['day','اليوم'],['week','هذا الأسبوع'],['season','الموسم بالكامل'],['custom','فترة مخصصة']].map(([k,l])=>`<button class="btn ${df===k?'':'s'}" onclick="window._df='${k}';route()">${l}</button>`).join('');
+ return`${sec==='station'?`<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 4px">${e.title}</h3><div class="tools" style="margin:8px 0 0">${TABS.map(([k,l])=>`<a href="#/station/${k}" class="btn ${k===key?'':'s'}" style="text-decoration:none">${l}</a>`).join('')}</div></div>`:''}<div class="card" style="margin-bottom:12px"><b>تصفية السجلات</b><div class="tools" style="margin-top:8px">${pills}${df==='custom'?`<input type="date" value="${dr[0]}" onchange="window._dr=[this.value,(window._dr||['',''])[1]];route()" style="max-width:160px"><input type="date" value="${dr[1]}" onchange="window._dr=[(window._dr||['',''])[0],this.value];route()" style="max-width:160px">`:''}</div><small style="color:var(--mut)">${df==='season'?'الموسم '+S.settings.season:df==='day'?'اليوم '+fdate(T):df==='week'?'من '+fdate(wk)+' إلى '+fdate(T):'فترة مخصصة'}</small></div>
+ <h2>${e.title}</h2>${tb?`<div class="tools"><button class="btn ${tv?'s':''}" data-tab="${key}:">الكل</button>${tb.v.map(v=>`<button class="btn ${tv===v?'':'s'}" data-tab="${key}:${v}">${v}</button>`).join('')}</div>`:''}<div class="tools"><button class="btn" data-new="${key}">+ ${e.item} جديد</button><input id="srch" placeholder="بحث..." style="max-width:220px" value="${esc(q)}"><button class="btn s" data-csv="${key}">تصدير Excel (CSV)</button><button class="btn s" onclick="print()">طباعة</button></div>
+ ${table(e.cols,rows2.map(r=>({...calcAll(e,r)})),e.L,r=>`<button class="btn s sm" data-edit="${key}:${r.id}">تعديل</button> ${ROLES[role()].del?`<button class="btn d" data-del="${key}:${r.id}">حذف</button>`:''}`)}<p style="color:var(--mut)">${rows2.length} سجل</p>`}
 
 /* ---------- pages ---------- */
 function dashStation(){const R=seasonRows(S.receipts),So=seasonRows(S.sorts),P=seasonRows(S.pallets);
